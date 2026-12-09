@@ -82,12 +82,221 @@ dat <- data.frame(
 )
 ```
 
-# Question 1
+# Part 1: Simple 2x2 DiD
+
+```{r}
+library(diffindiff)
+library(dplyr)
+library(modelsummary)
+
+ckdata <- njmin
+
+ckdata <- ckdata |>
+  mutate(
+    empfte = empft + 0.5 * emppt + nmgrs,    # full-time equivalent employment
+    post   = ifelse(observation == "November 1992", 1, 0),
+    treat  = ifelse(state == "New Jersey", 1, 0)
+  )
+```
+
+**Causal assumptions.** To read the DiD estimates below as causal effects of the minimum wage increase, we need:
+
+- *Parallel trends:* without the minimum wage increase, average outcomes at New Jersey restaurants would have changed between February and November 1992 by the same amount as at Pennsylvania restaurants. Pennsylvania's change then tells us what would have happened in New Jersey without the policy.
+- *No anticipation:* New Jersey restaurants did not change their outcomes in February 1992 because they expected the increase in April. Otherwise February is not a clean "before" period.
+- *No spillovers:* the New Jersey increase did not affect Pennsylvania restaurants (for example, Pennsylvania workers moving to New Jersey jobs).
+
+## Question 1
+
+```{r}
+ggplot(ckdata, aes(x = wage_st, fill = factor(state))) +
+  geom_histogram(position = "dodge", bins = 30) +
+  facet_wrap(~ observation) +
+  labs(title = "Starting wages by state and date",
+       x = "Starting wage ($/hour)", y = "Number of restaurants", fill = "State")
+```
+
+- *February 1992 (before):* the two states have very similar wage distributions. About a third of restaurants in each state pay exactly the federal minimum of \$4.25, and the rest pay a bit more.
+- *November 1992 (after):* the New Jersey distribution has moved up. About 90% of New Jersey restaurants pay exactly the new minimum of \$5.05, and only one pays less. The Pennsylvania distribution looks the same as in February.
+- So the policy was binding: it raised starting wages in New Jersey but not in Pennsylvania. That is what makes Pennsylvania a useful control group.
+
+## Question 2
+
+```{r}
+did <- lm(empfte ~ post + treat + I(post * treat), data = ckdata)
+summary(did)
+```
+
+The DiD estimate is 2.75 (SE 1.69). FTE employment rose from 20.44 to 21.03 in New Jersey (+0.59) and fell from 23.33 to 21.17 in Pennsylvania (−2.17); the DiD is $0.59 - (-2.17) = 2.75$.
+
+*Interpretation:* under the assumptions above, the minimum wage increase raised average employment at New Jersey fast-food restaurants by about 2.75 full-time-equivalent workers per restaurant (about 13% of the February average of 20.4), relative to the change in Pennsylvania. The estimate is not statistically significant at the 10% level (p = 0.10). So there is no evidence that the higher minimum wage reduced employment, which is the main finding of Card and Krueger (1994).
+
+```{r}
+length(unique(ckdata$chain))
+table(ckdata$chain)
+```
+
+There are **4** food chains: Burger King (`bk`), KFC (`kfc`), Roy Rogers (`roys`) and Wendy's (`wendys`).
+
+```{r}
+did_chain <- lm(empfte ~ post + treat + I(post * treat) + factor(chain), data = ckdata)
+summary(did_chain)
+```
+
+*Interpretation:* with chain fixed effects, the minimum wage increase raised average employment at New Jersey restaurants by about 2.81 FTE workers per restaurant relative to Pennsylvania, comparing restaurants of the same chain. This is statistically significant at the 10% level (p = 0.065) but not at the 5% level.
+
+*Comparison:* the estimate barely changes (2.75 to 2.81), but the standard error falls from 1.69 to 1.53.
+
+- The estimate barely changes because each restaurant's chain does not change between February and November. Chain differences are already removed by differencing over time, so they do not bias the DiD.
+- The standard error falls because chains differ a lot in staffing: a KFC restaurant has about 10.8 fewer FTE workers than a Burger King. The chain fixed effects remove this variation from the error term, so the effect is estimated more precisely.
+
+## Question 3
+
+Good controls are characteristics that are fixed before the policy and cannot be changed by it:
+
+- `co_owned`: whether the restaurant is company-owned rather than a franchise.
+- `region`: the area within each state (southern, central or northern New Jersey; two areas of eastern Pennsylvania).
+
+Bad controls are variables the minimum wage itself can change, measured after the increase: the starting wage (`wage_st`), hours open (`hrsopen`), the number of open cash registers (`nregs`), meal prices, free or reduced-price meals for workers (`meals`) and recruiting bonuses (`bonus`). Controlling for these would remove part of the effect we want to measure, or compare restaurants that differ because of the policy.
+
+```{r}
+did_controls <- lm(empfte ~ post + treat + I(post * treat) + factor(chain) +
+                     co_owned + factor(region), data = ckdata)
+summary(did_controls)
+```
+
+One region dummy (`pa2`) is reported as `NA`: the regions are inside states, so the five region dummies add up to `treat` plus the reference region, and R drops one.
+
+```{r}
+modelsummary(list("Basic" = did, "Chain FE" = did_chain, "Chain FE + controls" = did_controls),
+             coef_map = c("I(post * treat)" = "Post x NJ (DiD)"),
+             stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
+             gof_map = c("nobs", "r.squared"))
+```
+
+*Interpretation:* with chain fixed effects, co-ownership and region controls, the minimum wage increase raised average employment at New Jersey restaurants by about 2.82 FTE workers per restaurant relative to Pennsylvania, statistically significant at the 10% level (p = 0.06) but not at the 5% level.
+
+*Comparison:* the estimate is essentially the same across the three models (2.75, 2.81, 2.82). This is what we expect if the controls are unrelated to how the policy was assigned: they make the estimate slightly more precise without changing it. None of the specifications shows a fall in employment.
+
+## Question 4
+
+We measure the price of a meal as the sum of the prices of a soda, small fries and an entree, and estimate the DiD on its log, with chain fixed effects because menu prices differ across chains.
+
+```{r}
+ckdata <- ckdata |>
+  mutate(price = psoda + pfry + pentree)
+
+did_price <- lm(log(price) ~ post + treat + I(post * treat) + factor(chain), data = ckdata)
+summary(did_price)
+```
+
+*Interpretation:* meal prices in New Jersey rose about 2.3% more than in Pennsylvania between February and November 1992 (comparing restaurants of the same chain). The estimate is not statistically significant at the 10% level (p = 0.20). The point estimate suggests that some of the higher labor costs were passed on to consumers, but we cannot reject that prices did not change because of the minimum wage. The causal reading needs parallel trends in prices: without the policy, meal prices in the two states would have changed by the same percentage.
+
+# Part 2: 2xT Event Study
+
+```{r}
+esdata <- read.csv("../2xT_did_ps5data.csv")
+
+esdata <- esdata |>
+  mutate(
+    t    = year - 2002,           # years since treatment
+    post = as.integer(t >= 0)     # 2002 onwards
+  )
+table(esdata$year, esdata$t)
+```
+
+The data has 2,000 firms (1,000 treated, 1,000 control) observed every year from 2000 to 2004. `t` runs from −2 (2000) to 2 (2004), and `post` equals 1 for 2002–2004.
+
+**Causal assumptions:**
+
+- *Parallel trends:* without the program, average profits of the treated firms would have grown by the same amount as those of the control firms (for firms of the same age and industry). This is a real concern here: treated firms were chosen because they use a lot of electricity, so their profits could move differently from other firms' even without the program, for example if electricity prices change.
+- *No anticipation:* treated firms did not change their profits before 2002 because they expected the program (for example, by delaying machinery purchases until the tax credit started).
+- *No spillovers:* the program did not affect the profits of the control firms (for example, through competition with treated firms).
+
+## 2xT DiD
+
+$$
+Profits_{it} = \alpha + \beta D_i + \gamma\, Post_t + \delta\, (D_i \times Post_t) + \lambda\, FirmAge_i + \mu_{j(i)} + \varepsilon_{it}
+$$
+
+where $\mu_{j(i)}$ are fixed effects for firm $i$'s industry $j$ (food, metals, textiles).
+
+```{r}
+did_2xT <- lm(profits ~ D + post + D:post + firm_age + factor(industry), data = esdata)
+summary(did_2xT)
+```
+
+*Interpretation:* averaged over 2002–2004, the energy-efficiency program raised treated firms' monthly profits by about 0.557 hundred thousand dollars (about \$55,700 per month), relative to the change for control firms of the same age and industry. Statistically significant at the 1% level.
+
+Firm age and industry do not change over time, so they do not change the DiD estimate: it is 0.557 with or without them.
+
+## Event study
+
+With two pre-periods and three post-periods, and $k = -1$ (2001) as the reference year:
+
+$$
+Profits_{it} = \alpha + \beta D_i + \gamma_t + \sum_{k \neq -1} \tau_k \big(D_i \times 1\{t = k\}\big) + \lambda\, FirmAge_i + \mu_{j(i)} + \varepsilon_{it}, \qquad k \in \{-2, 0, 1, 2\}
+$$
+
+where $\gamma_t$ are year fixed effects.
+
+```{r}
+esdata <- esdata |>
+  mutate(rel_time_fct = relevel(factor(t), ref = "-1"))
+
+es <- lm(profits ~ D + rel_time_fct + D:rel_time_fct + firm_age + factor(industry), data = esdata)
+summary(es)
+```
+
+*Interpretation:*
+
+- $\hat\tau_0 = -0.006$ (SE 0.064): in 2002, the year the program started, there is no effect. The estimate is close to zero and not statistically significant. Buying and installing new machinery takes time.
+- $\hat\tau_1 = 0.673$ (SE 0.064): in 2003, treated firms' monthly profits were about \$67,300 higher than control firms', relative to the difference between them in 2001. Statistically significant at the 1% level.
+- $\hat\tau_2 = 0.986$ (SE 0.064): in 2004, the effect grew to about \$98,600 per month, also significant at the 1% level.
+
+The effect starts one year after adoption and grows over time. The single DiD estimate of 0.557 averages a zero effect in 2002 with larger effects in 2003 and 2004, so it hides this build-up.
+
+## Pre-treatment coefficients
+
+$\hat\tau_{-2} = -0.011$ (SE 0.064) is close to zero and not statistically significant. The gap in profits between treated and control firms was the same in 2000 as in 2001: before the program, profits in the two groups moved in parallel. This supports the parallel trends assumption.
+
+It does not prove it. Parallel trends is about what would have happened after 2002 without the program, which we never observe, and we only have one pre-period coefficient to check. Something else that affects only energy-intensive firms from 2002 on (such as a change in electricity prices) would still bias the estimates.
+
+## Bonus: Event study plot
+
+```{r}
+coefs <- coef(es)
+vc    <- vcov(es)
+
+ev_times   <- c(-2, 0, 1, 2)
+coef_names <- paste0("D:rel_time_fct", ev_times)
+
+event_df <- data.frame(
+  rel_time = c(-1, ev_times),
+  est      = c(0, coefs[coef_names]),
+  se       = c(0, sqrt(diag(vc[coef_names, coef_names])))
+) |>
+  mutate(ci_low = est - 1.96 * se, ci_high = est + 1.96 * se)
+
+ggplot(event_df, aes(x = rel_time, y = est)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = -1, linetype = "dotted") +
+  geom_point() +
+  geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0.1) +
+  geom_line() +
+  labs(x = "Years since the program started", y = "Effect on monthly profits\n(hundred thousand $, vs. 2001)") +
+  theme_minimal(base_size = 12)
+```
+
+The 95% confidence intervals for 2000 and 2002 include zero, and those for 2003 and 2004 are well above zero and do not overlap with each other. The plot shows the same pattern as the table: no difference before the program or in its first year, then a large effect that grows over time.
+
+# Part 3: Simplified Angrist and Krueger (1991) Replication
+
+## Question 1
 
 You can explore the data in your own different ways.
 
 
-# Question 2
+## Question 2
 
 Shows evidence of a strong first stage
 ```{r}
@@ -106,7 +315,7 @@ p2 <- ggplot(dat, aes(qob, logwage)) +
 print(p2)
 ```
 
-# Question 3
+## Question 3
 
 ```{r}
 dat$Z <- as.integer(dat$qob == "Q1")
@@ -117,7 +326,7 @@ Validity of the instrument:
 - Relevance: The first stage plot above shows that quarter of birth affects years of education. Specifically, being born in Q1 (Jan-Mar) leads to lower average years of education compared to other quarters. This is consistent with the idea that children born earlier in the year start school at a younger age and may drop out earlier, leading to fewer years of education on average.
 - Exogeneity: quarter of birth is potentially uncorrelated with unobservables that determine wages and are correlated with education There is no direct effect of quarter of birth on wages other than through education. 
 
-# Question 4
+## Question 4
 
 ```{r}
 first_stage <- lm(Educ ~ Z + age + factor(region), data = dat)
@@ -128,7 +337,7 @@ Consistent with the plot, being born in Q1 reduces years of education by about 0
 
 But we are not done, we have to test for weak IV, which we will do later. 
 
-# Question 5
+## Question 5
 
 ```{r}
 dat$Educ_hat <- fitted(first_stage)
@@ -145,7 +354,7 @@ However, as discussed in class, the standard errors from this manual two-stage a
 
 We will address this using the `ivreg` function in the next question which will also allow us to formally test for weak IV.
 
-# Question 6
+## Question 6
 ```{r}
 iv <- ivreg(logwage ~ Educ + age + region | Z + age + region, data = dat)
 summary(iv, diagnostics = TRUE)
@@ -155,7 +364,7 @@ The corresponding F-stat is well above the rule-of-thumb threshold of 10 (here i
 
 The IV estimate of the return to education is approximately 6.7% per additional year of education, controlling for age and region fixed effects, but now with correct standard errors.
 
-# Question 7
+## Question 7
 
 This is an estimate of the local average treatment effect (LATE) for compliers affected by the instrument i.e., those whose education decisions are influenced by their quarter of birth.
 

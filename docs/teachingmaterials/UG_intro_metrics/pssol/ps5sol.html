@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Prof Alam">
+<title>Econometrics PS 5 - Solution key – Moshi Alam</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-7af0dd17589a3d8c71754ac1e2854f3e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<style>
+  :root {
+    --cream-bg: #FFFDF8;      /* Much lighter, almost white with hint of warmth */
+    --dark-text: #3A3A3A;     /* Softer dark gray, not harsh black */
+    --rust-link: #B8653A;     /* Warm rust/terracotta for links */
+    --rust-hover: #A0522D;    /* Darker rust on hover */
+    --nav-text: #8B5A3C;      /* Brown for navigation */
+  }
+  
+  body {
+    background-color: #FFFDF8 !important;  /* Very light cream */
+    color: #3A3A3A !important;              /* Soft dark gray */
+  }
+  
+  .navbar {
+    background-color: #FFFDF8 !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0rem !important;
+  }
+  
+  .navbar-brand, .navbar-nav .nav-link {
+    color: #8B5A3C !important;    /* Warm brown */
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-size: 1.rem;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: #B8653A !important;
+    text-decoration: none;
+  }
+  
+  /* Main content links */
+  a {
+    color: #A0522D;       /* Warm rust/terracotta */
+    text-decoration: none;
+  }
+  
+  a:hover {
+    color: #8B4513;       /* Darker rust on hover */
+    text-decoration: underline;
+  }
+  
+  /* Headers */
+  h1, h2, h3, h4, h5, h6 {
+    color: #2C3E50;       /* Slightly darker for headers */
+  }
+  
+  .page-footer {
+    background-color: #FAF5F0 !important;  /* Slightly darker than body */
+    border-top: 1px solid #F0E8DF;
+    color: #6B5D54;
+  }
+  
+  /* Make text more readable */
+  p, li {
+    color: #3A3A3A;
+    line-height: 1.6;
+  }
+
+  /* Mobile navigation button (hamburger menu) */
+  .navbar-toggler {
+    border: 1px solid #A0522D !important;  /* Rust border */
+    background-color: #FFFDF8 !important;   /* Light background */
+  }
+  
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%238B4513' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+  }
+
+   /* Make mobile nav more visible */
+  @media (max-width: 767px) {
+    .navbar {
+      border-bottom: 1px solid #E6D4B8 !important;  /* Add subtle border */
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+    }
+  }
+</style>
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="../../../styles.css">
+</head>
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Moshi Alam</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/moshialam"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li>
+<a href="#part-1-simple-2x2-did" id="toc-part-1-simple-2x2-did" class="nav-link active" data-scroll-target="#part-1-simple-2x2-did">Part 1: Simple 2x2 DiD</a>
+  <ul class="collapse">
+<li><a href="#question-1" id="toc-question-1" class="nav-link" data-scroll-target="#question-1">Question 1</a></li>
+  <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
+  <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#part-2-2xt-event-study" id="toc-part-2-2xt-event-study" class="nav-link" data-scroll-target="#part-2-2xt-event-study">Part 2: 2xT Event Study</a>
+  <ul class="collapse">
+<li><a href="#xt-did" id="toc-xt-did" class="nav-link" data-scroll-target="#xt-did">2xT DiD</a></li>
+  <li><a href="#event-study" id="toc-event-study" class="nav-link" data-scroll-target="#event-study">Event study</a></li>
+  <li><a href="#pre-treatment-coefficients" id="toc-pre-treatment-coefficients" class="nav-link" data-scroll-target="#pre-treatment-coefficients">Pre-treatment coefficients</a></li>
+  <li><a href="#bonus-event-study-plot" id="toc-bonus-event-study-plot" class="nav-link" data-scroll-target="#bonus-event-study-plot">Bonus: Event study plot</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#part-3-simplified-angrist-and-krueger-1991-replication" id="toc-part-3-simplified-angrist-and-krueger-1991-replication" class="nav-link" data-scroll-target="#part-3-simplified-angrist-and-krueger-1991-replication">Part 3: Simplified Angrist and Krueger (1991) Replication</a>
+  <ul class="collapse">
+<li><a href="#question-1-1" id="toc-question-1-1" class="nav-link" data-scroll-target="#question-1-1">Question 1</a></li>
+  <li><a href="#question-2-1" id="toc-question-2-1" class="nav-link" data-scroll-target="#question-2-1">Question 2</a></li>
+  <li><a href="#question-3-1" id="toc-question-3-1" class="nav-link" data-scroll-target="#question-3-1">Question 3</a></li>
+  <li><a href="#question-4-1" id="toc-question-4-1" class="nav-link" data-scroll-target="#question-4-1">Question 4</a></li>
+  <li><a href="#question-5" id="toc-question-5" class="nav-link" data-scroll-target="#question-5">Question 5</a></li>
+  <li><a href="#question-6" id="toc-question-6" class="nav-link" data-scroll-target="#question-6">Question 6</a></li>
+  <li><a href="#question-7" id="toc-question-7" class="nav-link" data-scroll-target="#question-7">Question 7</a></li>
+  </ul>
+</li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><div class="profile-header-container">
+  <div class="profile-header">
+    <div class="profile-image-wrapper">
+      <img src="20221021-LTH-Alam16-3.jpg" alt="Md Moshi Ul Alam" class="profile-image">
+</div>
+    <div class="profile-info">
+      <div class="profile-name">Md Moshi Ul Alam</div>
+      <div class="profile-title">Assistant Professor of Economics</div>
+      <div class="profile-affiliation">
+        <a href="https://www.clarku.edu/departments/economics/">Clark University</a>
+      </div>
+      <div class="profile-buttons">
+        <a href="mailto:mdalam@clarku.edu" class="btn-profile btn-email">
+          <i class="bi bi-envelope-at"></i>
+          <span>Email</span>
+        </a>
+        <a href="papers/Alam_MdMoshiUl_CV.pdf" class="btn-profile btn-cv">
+          <i class="bi bi-filetype-pdf"></i>
+          <span>CV</span>
+        </a>
+        <a href="https://twitter.com/MoshiAlam" class="btn-profile btn-social btn-twitter">
+          <i class="bi bi-twitter-x"></i>
+        </a>
+        <a href="https://bsky.app/profile/moshialam.bsky.social" class="btn-profile btn-social btn-bluesky">
+          <i class="bi bi-bluesky"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Profile Header Container */
+  .profile-header-container {
+    width: 100%;
+    margin-bottom: 1rem;
+    margin-top: -2.5rem;
+    padding: 0;
+  }
+
+  /* Main Profile Header */
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.0rem;
+    padding: 1.0rem;
+    /* background: #f8f9fa; */
+    /* background: linear-gradient(135deg, #FDFBF7 0%, rgba(209, 217, 206, 0.3) 100%); */
+    border-radius: 0.1px;
+    /* border: 1px solid #e9ecef; */
+  }
+
+  /* Profile Image */
+  .profile-image-wrapper {
+    flex-shrink: 0;
+  }
+
+  .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Profile Info */
+  .profile-info {
+    flex: 1;
+  }
+
+  /* Profile Name - Using div instead of h1 to avoid Quarto processing */
+  .profile-name {
+    font-size: 1.5rem;
+    /* font-weight: bold; */
+    color: #2c3e50;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+    font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  }
+
+  .profile-title {
+    font-size: 1.05rem;
+    color: #495057;
+    margin: 0 0 0.25rem 0;
+    font-weight: 500;
+  }
+
+  .profile-affiliation {
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .profile-affiliation a {
+    color: #A0522D;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .profile-affiliation a:hover {
+    color: #7a4691;
+    text-decoration: underline;
+  }
+
+  /* Profile Buttons */
+  .profile-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .btn-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .btn-profile i {
+    font-size: 0.9rem;
+  }
+
+  .btn-profile span {
+    font-size: 0.85rem;
+  }
+
+  /* Email Button */
+  .btn-email {
+    background: #A0522D;
+    color: white;
+  }
+
+  .btn-email:hover {
+    background: #8B4513;
+    transform: translateY(-1px);
+    color: white;
+  }
+
+  /* CV Button */
+  .btn-cv {
+    background: #A0522D;
+    color: white;
+  }
+
+  .btn-cv:hover {
+    background: #8B4513;
+    transform: translateY(-1px);
+    color: white;
+  }
+
+  /* Social Buttons */
+  .btn-social {
+    padding: 0.4rem;
+    min-width: 32px;
+    justify-content: center;
+  }
+
+  .btn-twitter {
+    /* background: #1a1a1a; */
+    background: #A0522D;
+    color: white;
+  }
+
+  .btn-twitter:hover {
+    background: #000;
+  }
+
+  .btn-bluesky {
+    /* background: #00A8E8; */
+    background: #A0522D;
+    color: white;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .btn-bluesky:hover {
+    background: #0090c7;
+    color: white;
+  }
+
+  .btn-text-only {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* Mobile View (less than 768px) */
+  @media (max-width: 767px) {
+    .profile-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.25rem;
+      gap: 1rem;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+    }
+
+    .profile-name {
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    .profile-title {
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .profile-affiliation {
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .profile-buttons {
+      justify-content: center;
+    }
+
+    .btn-profile {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    /* Hide text on very small screens */
+    @media (max-width: 380px) {
+
+      .btn-email span,
+      .btn-cv span {
+        display: none;
+      }
+
+      .btn-email,
+      .btn-cv {
+        padding: 0.35rem;
+        min-width: 32px;
+        justify-content: center;
+      }
+    }
+  }
+
+  /* Small Mobile (less than 480px) */
+  @media (max-width: 479px) {
+    .profile-image {
+      width: 100px;
+      height: 100px;
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+    }
+
+    .profile-buttons {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+  }
+
+</style>
+<header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">Econometrics PS 5 - Solution key</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Prof Alam </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="part-1-simple-2x2-did" class="level1"><h1>Part 1: Simple 2x2 DiD</h1>
+<div class="cell">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">diffindiff</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org">dplyr</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://modelsummary.com">modelsummary</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ckdata</span> <span class="op">&lt;-</span> <span class="va">njmin</span></span>
+<span></span>
+<span><span class="va">ckdata</span> <span class="op">&lt;-</span> <span class="va">ckdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    empfte <span class="op">=</span> <span class="va">empft</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">emppt</span> <span class="op">+</span> <span class="va">nmgrs</span>,    <span class="co"># full-time equivalent employment</span></span>
+<span>    post   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">observation</span> <span class="op">==</span> <span class="st">"November 1992"</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
+<span>    treat  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">state</span> <span class="op">==</span> <span class="st">"New Jersey"</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Causal assumptions.</strong> To read the DiD estimates below as causal effects of the minimum wage increase, we need:</p>
+<ul>
+<li>
+<em>Parallel trends:</em> without the minimum wage increase, average outcomes at New Jersey restaurants would have changed between February and November 1992 by the same amount as at Pennsylvania restaurants. Pennsylvania’s change then tells us what would have happened in New Jersey without the policy.</li>
+<li>
+<em>No anticipation:</em> New Jersey restaurants did not change their outcomes in February 1992 because they expected the increase in April. Otherwise February is not a clean “before” period.</li>
+<li>
+<em>No spillovers:</em> the New Jersey increase did not affect Pennsylvania restaurants (for example, Pennsylvania workers moving to New Jersey jobs).</li>
+</ul>
+<section id="question-1" class="level2"><h2 class="anchored" data-anchor-id="question-1">Question 1</h2>
+<div class="cell">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">ckdata</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">wage_st</span>, fill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">state</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_histogram</span><span class="op">(</span>position <span class="op">=</span> <span class="st">"dodge"</span>, bins <span class="op">=</span> <span class="fl">30</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="op">~</span> <span class="va">observation</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Starting wages by state and date"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Starting wage ($/hour)"</span>, y <span class="op">=</span> <span class="st">"Number of restaurants"</span>, fill <span class="op">=</span> <span class="st">"State"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="ps5sol_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>
+<em>February 1992 (before):</em> the two states have very similar wage distributions. About a third of restaurants in each state pay exactly the federal minimum of $4.25, and the rest pay a bit more.</li>
+<li>
+<em>November 1992 (after):</em> the New Jersey distribution has moved up. About 90% of New Jersey restaurants pay exactly the new minimum of $5.05, and only one pays less. The Pennsylvania distribution looks the same as in February.</li>
+<li>So the policy was binding: it raised starting wages in New Jersey but not in Pennsylvania. That is what makes Pennsylvania a useful control group.</li>
+</ul></section><section id="question-2" class="level2"><h2 class="anchored" data-anchor-id="question-2">Question 2</h2>
+<div class="cell">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">did</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">empfte</span> <span class="op">~</span> <span class="va">post</span> <span class="op">+</span> <span class="va">treat</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">post</span> <span class="op">*</span> <span class="va">treat</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">ckdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">did</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = empfte ~ post + treat + I(post * treat), data = ckdata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-21.166  -6.439  -1.027   4.473  64.561 
+
+Coefficients:
+                Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)       23.331      1.072  21.767   &lt;2e-16 ***
+post              -2.166      1.516  -1.429   0.1535    
+treat             -2.892      1.194  -2.423   0.0156 *  
+I(post * treat)    2.754      1.688   1.631   0.1033    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 9.406 on 790 degrees of freedom
+  (26 observations deleted due to missingness)
+Multiple R-squared:  0.007401,  Adjusted R-squared:  0.003632 
+F-statistic: 1.964 on 3 and 790 DF,  p-value: 0.118</code></pre>
+</div>
+</div>
+<p>The DiD estimate is 2.75 (SE 1.69). FTE employment rose from 20.44 to 21.03 in New Jersey (+0.59) and fell from 23.33 to 21.17 in Pennsylvania (−2.17); the DiD is <span class="math inline">0.59 - (-2.17) = 2.75</span>.</p>
+<p><em>Interpretation:</em> under the assumptions above, the minimum wage increase raised average employment at New Jersey fast-food restaurants by about 2.75 full-time-equivalent workers per restaurant (about 13% of the February average of 20.4), relative to the change in Pennsylvania. The estimate is not statistically significant at the 10% level (p = 0.10). So there is no evidence that the higher minimum wage reduced employment, which is the main finding of Card and Krueger (1994).</p>
+<div class="cell">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">ckdata</span><span class="op">$</span><span class="va">chain</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">ckdata</span><span class="op">$</span><span class="va">chain</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    bk    kfc   roys wendys 
+   342    160    198    120 </code></pre>
+</div>
+</div>
+<p>There are <strong>4</strong> food chains: Burger King (<code>bk</code>), KFC (<code>kfc</code>), Roy Rogers (<code>roys</code>) and Wendy’s (<code>wendys</code>).</p>
+<div class="cell">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">did_chain</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">empfte</span> <span class="op">~</span> <span class="va">post</span> <span class="op">+</span> <span class="va">treat</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">post</span> <span class="op">*</span> <span class="va">treat</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">chain</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">ckdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">did_chain</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = empfte ~ post + treat + I(post * treat) + factor(chain), 
+    data = ckdata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-24.030  -5.030  -1.222   3.397  63.841 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)          25.7309     1.0305  24.969  &lt; 2e-16 ***
+post                 -2.1946     1.3690  -1.603  0.10932    
+treat                -2.3205     1.0798  -2.149  0.03193 *  
+I(post * treat)       2.8140     1.5248   1.845  0.06535 .  
+factor(chain)kfc    -10.8112     0.8210 -13.168  &lt; 2e-16 ***
+factor(chain)roys    -2.2518     0.7700  -2.924  0.00355 ** 
+factor(chain)wendys  -1.1176     0.9295  -1.202  0.22960    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.493 on 787 degrees of freedom
+  (26 observations deleted due to missingness)
+Multiple R-squared:  0.1937,    Adjusted R-squared:  0.1876 
+F-statistic: 31.51 on 6 and 787 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p><em>Interpretation:</em> with chain fixed effects, the minimum wage increase raised average employment at New Jersey restaurants by about 2.81 FTE workers per restaurant relative to Pennsylvania, comparing restaurants of the same chain. This is statistically significant at the 10% level (p = 0.065) but not at the 5% level.</p>
+<p><em>Comparison:</em> the estimate barely changes (2.75 to 2.81), but the standard error falls from 1.69 to 1.53.</p>
+<ul>
+<li>The estimate barely changes because each restaurant’s chain does not change between February and November. Chain differences are already removed by differencing over time, so they do not bias the DiD.</li>
+<li>The standard error falls because chains differ a lot in staffing: a KFC restaurant has about 10.8 fewer FTE workers than a Burger King. The chain fixed effects remove this variation from the error term, so the effect is estimated more precisely.</li>
+</ul></section><section id="question-3" class="level2"><h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
+<p>Good controls are characteristics that are fixed before the policy and cannot be changed by it:</p>
+<ul>
+<li>
+<code>co_owned</code>: whether the restaurant is company-owned rather than a franchise.</li>
+<li>
+<code>region</code>: the area within each state (southern, central or northern New Jersey; two areas of eastern Pennsylvania).</li>
+</ul>
+<p>Bad controls are variables the minimum wage itself can change, measured after the increase: the starting wage (<code>wage_st</code>), hours open (<code>hrsopen</code>), the number of open cash registers (<code>nregs</code>), meal prices, free or reduced-price meals for workers (<code>meals</code>) and recruiting bonuses (<code>bonus</code>). Controlling for these would remove part of the effect we want to measure, or compare restaurants that differ because of the policy.</p>
+<div class="cell">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">did_controls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">empfte</span> <span class="op">~</span> <span class="va">post</span> <span class="op">+</span> <span class="va">treat</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">post</span> <span class="op">*</span> <span class="va">treat</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">chain</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                     <span class="va">co_owned</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">ckdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">did_controls</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = empfte ~ post + treat + I(post * treat) + factor(chain) + 
+    co_owned + factor(region), data = ckdata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-25.016  -4.964  -1.036   3.251  62.989 
+
+Coefficients: (1 not defined because of singularities)
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)           25.320513   1.210903  20.910  &lt; 2e-16 ***
+post                  -2.211851   1.348860  -1.640 0.101450    
+treat                 -0.900080   1.419442  -0.634 0.526195    
+I(post * treat)        2.814908   1.502382   1.874 0.061354 .  
+factor(chain)kfc     -10.058002   0.844671 -11.908  &lt; 2e-16 ***
+factor(chain)roys     -1.693393   0.859184  -1.971 0.049083 *  
+factor(chain)wendys   -1.064952   0.920638  -1.157 0.247726    
+co_ownedYes           -0.716310   0.718990  -0.996 0.319426    
+factor(region)northj  -0.007883   0.897494  -0.009 0.992994    
+factor(region)pa1      0.923862   1.384928   0.667 0.504916    
+factor(region)pa2            NA         NA      NA       NA    
+factor(region)southj  -3.709644   1.000442  -3.708 0.000224 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.367 on 783 degrees of freedom
+  (26 observations deleted due to missingness)
+Multiple R-squared:  0.2214,    Adjusted R-squared:  0.2115 
+F-statistic: 22.26 on 10 and 783 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>One region dummy (<code>pa2</code>) is reported as <code>NA</code>: the regions are inside states, so the five region dummies add up to <code>treat</code> plus the reference region, and R drops one.</p>
+<div class="cell">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://modelsummary.com/man/modelsummary.html">modelsummary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"Basic"</span> <span class="op">=</span> <span class="va">did</span>, <span class="st">"Chain FE"</span> <span class="op">=</span> <span class="va">did_chain</span>, <span class="st">"Chain FE + controls"</span> <span class="op">=</span> <span class="va">did_controls</span><span class="op">)</span>,</span>
+<span>             coef_map <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"I(post * treat)"</span> <span class="op">=</span> <span class="st">"Post x NJ (DiD)"</span><span class="op">)</span>,</span>
+<span>             stars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"*"</span> <span class="op">=</span> <span class="fl">0.1</span>, <span class="st">"**"</span> <span class="op">=</span> <span class="fl">0.05</span>, <span class="st">"***"</span> <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>             gof_map <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"r.squared"</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script>
+
+      function styleCell_exhqb3gtbpwf01e1o2th(i, j, css_id) {
+          var table = document.getElementById("tinytable_exhqb3gtbpwf01e1o2th");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_exhqb3gtbpwf01e1o2th');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_exhqb3gtbpwf01e1o2th(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_exhqb3gtbpwf01e1o2th");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: 4, j: 0 },  ], css_id: 'tinytable_css_qz2xk3euh1ef9io6owu4',}, 
+          { positions: [ { i: 2, j: 3 }, { i: 2, j: 1 }, { i: 2, j: 2 },  ], css_id: 'tinytable_css_oc8v8zoz8jrb5kdmt0nb',}, 
+          { positions: [ { i: 4, j: 1 }, { i: 4, j: 2 }, { i: 4, j: 3 },  ], css_id: 'tinytable_css_n8otzt9urrdd070hdhgo',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 2 }, { i: 0, j: 3 },  ], css_id: 'tinytable_css_k8og3kxngsiplut04isa',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_irf0x70zmij9srms0kw5',}, 
+          { positions: [ { i: 2, j: 0 },  ], css_id: 'tinytable_css_do3gbks17hdq9prs019o',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 3, j: 0 },  ], css_id: 'tinytable_css_c40idjh31p6pkwvqqna2',}, 
+          { positions: [ { i: 3, j: 1 }, { i: 3, j: 2 }, { i: 1, j: 1 }, { i: 1, j: 2 }, { i: 1, j: 3 }, { i: 3, j: 3 },  ], css_id: 'tinytable_css_bphhp9myv7ww9wnii707',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_exhqb3gtbpwf01e1o2th(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script><style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_qz2xk3euh1ef9io6owu4, .table th.tinytable_css_qz2xk3euh1ef9io6owu4 { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_oc8v8zoz8jrb5kdmt0nb, .table th.tinytable_css_oc8v8zoz8jrb5kdmt0nb { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_n8otzt9urrdd070hdhgo, .table th.tinytable_css_n8otzt9urrdd070hdhgo { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_k8og3kxngsiplut04isa, .table th.tinytable_css_k8og3kxngsiplut04isa { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_irf0x70zmij9srms0kw5, .table th.tinytable_css_irf0x70zmij9srms0kw5 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_do3gbks17hdq9prs019o, .table th.tinytable_css_do3gbks17hdq9prs019o { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_c40idjh31p6pkwvqqna2, .table th.tinytable_css_c40idjh31p6pkwvqqna2 { text-align: left; }
+      .table td.tinytable_css_bphhp9myv7ww9wnii707, .table th.tinytable_css_bphhp9myv7ww9wnii707 { text-align: center; }
+    </style>
+<div class="container">
+      <table class="table table-borderless" id="tinytable_exhqb3gtbpwf01e1o2th" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+<thead><tr>
+<th scope="col"> </th>
+                <th scope="col">Basic</th>
+                <th scope="col">Chain FE</th>
+                <th scope="col">Chain FE + controls</th>
+              </tr></thead>
+<tfoot><tr><td colspan="4">* p </td></tr></tfoot>
+<tbody>
+<tr>
+<td>Post x NJ (DiD)</td>
+                  <td>2.754</td>
+                  <td>2.814*</td>
+                  <td>2.815*</td>
+                </tr>
+<tr>
+<td></td>
+                  <td>(1.688)</td>
+                  <td>(1.525)</td>
+                  <td>(1.502)</td>
+                </tr>
+<tr>
+<td>Num.Obs.</td>
+                  <td>794</td>
+                  <td>794</td>
+                  <td>794</td>
+                </tr>
+<tr>
+<td>R2</td>
+                  <td>0.007</td>
+                  <td>0.194</td>
+                  <td>0.221</td>
+                </tr>
+</tbody>
+</table>
+</div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p><em>Interpretation:</em> with chain fixed effects, co-ownership and region controls, the minimum wage increase raised average employment at New Jersey restaurants by about 2.82 FTE workers per restaurant relative to Pennsylvania, statistically significant at the 10% level (p = 0.06) but not at the 5% level.</p>
+<p><em>Comparison:</em> the estimate is essentially the same across the three models (2.75, 2.81, 2.82). This is what we expect if the controls are unrelated to how the policy was assigned: they make the estimate slightly more precise without changing it. None of the specifications shows a fall in employment.</p>
+</section><section id="question-4" class="level2"><h2 class="anchored" data-anchor-id="question-4">Question 4</h2>
+<p>We measure the price of a meal as the sum of the prices of a soda, small fries and an entree, and estimate the DiD on its log, with chain fixed effects because menu prices differ across chains.</p>
+<div class="cell">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ckdata</span> <span class="op">&lt;-</span> <span class="va">ckdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>price <span class="op">=</span> <span class="va">psoda</span> <span class="op">+</span> <span class="va">pfry</span> <span class="op">+</span> <span class="va">pentree</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">did_price</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">price</span><span class="op">)</span> <span class="op">~</span> <span class="va">post</span> <span class="op">+</span> <span class="va">treat</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">post</span> <span class="op">*</span> <span class="va">treat</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">chain</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">ckdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">did_price</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = log(price) ~ post + treat + I(post * treat) + factor(chain), 
+    data = ckdata)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.32656 -0.05453 -0.01233  0.03743  0.39523 
+
+Coefficients:
+                     Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)          1.001519   0.011924  83.990  &lt; 2e-16 ***
+post                -0.005297   0.016072  -0.330    0.742    
+treat                0.078995   0.012475   6.332 4.14e-10 ***
+I(post * treat)      0.023176   0.017885   1.296    0.195    
+factor(chain)kfc     0.390271   0.009546  40.883  &lt; 2e-16 ***
+factor(chain)roys    0.088693   0.009117   9.728  &lt; 2e-16 ***
+factor(chain)wendys  0.065493   0.010705   6.118 1.52e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.09735 on 756 degrees of freedom
+  (57 observations deleted due to missingness)
+Multiple R-squared:  0.7123,    Adjusted R-squared:   0.71 
+F-statistic:   312 on 6 and 756 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p><em>Interpretation:</em> meal prices in New Jersey rose about 2.3% more than in Pennsylvania between February and November 1992 (comparing restaurants of the same chain). The estimate is not statistically significant at the 10% level (p = 0.20). The point estimate suggests that some of the higher labor costs were passed on to consumers, but we cannot reject that prices did not change because of the minimum wage. The causal reading needs parallel trends in prices: without the policy, meal prices in the two states would have changed by the same percentage.</p>
+</section></section><section id="part-2-2xt-event-study" class="level1"><h1>Part 2: 2xT Event Study</h1>
+<div class="cell">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">esdata</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"../2xT_did_ps5data.csv"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">esdata</span> <span class="op">&lt;-</span> <span class="va">esdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    t    <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">2002</span>,           <span class="co"># years since treatment</span></span>
+<span>    post <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;=</span> <span class="fl">0</span><span class="op">)</span>     <span class="co"># 2002 onwards</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">esdata</span><span class="op">$</span><span class="va">year</span>, <span class="va">esdata</span><span class="op">$</span><span class="va">t</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      
+         -2   -1    0    1    2
+  2000 2000    0    0    0    0
+  2001    0 2000    0    0    0
+  2002    0    0 2000    0    0
+  2003    0    0    0 2000    0
+  2004    0    0    0    0 2000</code></pre>
+</div>
+</div>
+<p>The data has 2,000 firms (1,000 treated, 1,000 control) observed every year from 2000 to 2004. <code>t</code> runs from −2 (2000) to 2 (2004), and <code>post</code> equals 1 for 2002–2004.</p>
+<p><strong>Causal assumptions:</strong></p>
+<ul>
+<li>
+<em>Parallel trends:</em> without the program, average profits of the treated firms would have grown by the same amount as those of the control firms (for firms of the same age and industry). This is a real concern here: treated firms were chosen because they use a lot of electricity, so their profits could move differently from other firms’ even without the program, for example if electricity prices change.</li>
+<li>
+<em>No anticipation:</em> treated firms did not change their profits before 2002 because they expected the program (for example, by delaying machinery purchases until the tax credit started).</li>
+<li>
+<em>No spillovers:</em> the program did not affect the profits of the control firms (for example, through competition with treated firms).</li>
+</ul>
+<section id="xt-did" class="level2"><h2 class="anchored" data-anchor-id="xt-did">2xT DiD</h2>
+<p><span class="math display">
+Profits_{it} = \alpha + \beta D_i + \gamma\, Post_t + \delta\, (D_i \times Post_t) + \lambda\, FirmAge_i + \mu_{j(i)} + \varepsilon_{it}
+</span></p>
+<p>where <span class="math inline">\mu_{j(i)}</span> are fixed effects for firm <span class="math inline">i</span>’s industry <span class="math inline">j</span> (food, metals, textiles).</p>
+<div class="cell">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">did_2xT</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">profits</span> <span class="op">~</span> <span class="va">D</span> <span class="op">+</span> <span class="va">post</span> <span class="op">+</span> <span class="va">D</span><span class="op">:</span><span class="va">post</span> <span class="op">+</span> <span class="va">firm_age</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">industry</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">esdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">did_2xT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = profits ~ D + post + D:post + firm_age + factor(industry), 
+    data = esdata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.1352 -0.7352 -0.0011  0.7261  4.1844 
+
+Coefficients:
+                           Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)               0.8698229  0.0342103  25.426   &lt;2e-16 ***
+D                         1.0335009  0.0340930  30.314   &lt;2e-16 ***
+post                      0.5727702  0.0311196  18.405   &lt;2e-16 ***
+firm_age                 -0.0019591  0.0009468  -2.069   0.0386 *  
+factor(industry)Metals   -0.0087407  0.0259752  -0.337   0.7365    
+factor(industry)Textiles -0.0513133  0.0265219  -1.935   0.0530 .  
+D:post                    0.5568679  0.0440097  12.653   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.078 on 9993 degrees of freedom
+Multiple R-squared:  0.3629,    Adjusted R-squared:  0.3625 
+F-statistic: 948.6 on 6 and 9993 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p><em>Interpretation:</em> averaged over 2002–2004, the energy-efficiency program raised treated firms’ monthly profits by about 0.557 hundred thousand dollars (about $55,700 per month), relative to the change for control firms of the same age and industry. Statistically significant at the 1% level.</p>
+<p>Firm age and industry do not change over time, so they do not change the DiD estimate: it is 0.557 with or without them.</p>
+</section><section id="event-study" class="level2"><h2 class="anchored" data-anchor-id="event-study">Event study</h2>
+<p>With two pre-periods and three post-periods, and <span class="math inline">k = -1</span> (2001) as the reference year:</p>
+<p><span class="math display">
+Profits_{it} = \alpha + \beta D_i + \gamma_t + \sum_{k \neq -1} \tau_k \big(D_i \times 1\{t = k\}\big) + \lambda\, FirmAge_i + \mu_{j(i)} + \varepsilon_{it}, \qquad k \in \{-2, 0, 1, 2\}
+</span></p>
+<p>where <span class="math inline">\gamma_t</span> are year fixed effects.</p>
+<div class="cell">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">esdata</span> <span class="op">&lt;-</span> <span class="va">esdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>rel_time_fct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html">relevel</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span>, ref <span class="op">=</span> <span class="st">"-1"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">es</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">profits</span> <span class="op">~</span> <span class="va">D</span> <span class="op">+</span> <span class="va">rel_time_fct</span> <span class="op">+</span> <span class="va">D</span><span class="op">:</span><span class="va">rel_time_fct</span> <span class="op">+</span> <span class="va">firm_age</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">industry</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">esdata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">es</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = profits ~ D + rel_time_fct + D:rel_time_fct + firm_age + 
+    factor(industry), data = esdata)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.4042 -0.6866 -0.0016  0.6904  3.5116 
+
+Coefficients:
+                           Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)               1.0686174  0.0395567  27.015  &lt; 2e-16 ***
+D                         1.0390704  0.0455709  22.801  &lt; 2e-16 ***
+rel_time_fct-2           -0.3975889  0.0455687  -8.725  &lt; 2e-16 ***
+rel_time_fct0             0.1998529  0.0455687   4.386 1.17e-05 ***
+rel_time_fct1             0.3104209  0.0455687   6.812 1.02e-11 ***
+rel_time_fct2             0.6116535  0.0455687  13.423  &lt; 2e-16 ***
+firm_age                 -0.0019591  0.0008949  -2.189   0.0286 *  
+factor(industry)Metals   -0.0087407  0.0245519  -0.356   0.7218    
+factor(industry)Textiles -0.0513133  0.0250687  -2.047   0.0407 *  
+D:rel_time_fct-2         -0.0111390  0.0644439  -0.173   0.8628    
+D:rel_time_fct0          -0.0056566  0.0644439  -0.088   0.9301    
+D:rel_time_fct1           0.6731150  0.0644439  10.445  &lt; 2e-16 ***
+D:rel_time_fct2           0.9864367  0.0644439  15.307  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.019 on 9987 degrees of freedom
+Multiple R-squared:  0.4311,    Adjusted R-squared:  0.4304 
+F-statistic: 630.7 on 12 and 9987 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p><em>Interpretation:</em></p>
+<ul>
+<li>
+<span class="math inline">\hat\tau_0 = -0.006</span> (SE 0.064): in 2002, the year the program started, there is no effect. The estimate is close to zero and not statistically significant. Buying and installing new machinery takes time.</li>
+<li>
+<span class="math inline">\hat\tau_1 = 0.673</span> (SE 0.064): in 2003, treated firms’ monthly profits were about $67,300 higher than control firms’, relative to the difference between them in 2001. Statistically significant at the 1% level.</li>
+<li>
+<span class="math inline">\hat\tau_2 = 0.986</span> (SE 0.064): in 2004, the effect grew to about $98,600 per month, also significant at the 1% level.</li>
+</ul>
+<p>The effect starts one year after adoption and grows over time. The single DiD estimate of 0.557 averages a zero effect in 2002 with larger effects in 2003 and 2004, so it hides this build-up.</p>
+</section><section id="pre-treatment-coefficients" class="level2"><h2 class="anchored" data-anchor-id="pre-treatment-coefficients">Pre-treatment coefficients</h2>
+<p><span class="math inline">\hat\tau_{-2} = -0.011</span> (SE 0.064) is close to zero and not statistically significant. The gap in profits between treated and control firms was the same in 2000 as in 2001: before the program, profits in the two groups moved in parallel. This supports the parallel trends assumption.</p>
+<p>It does not prove it. Parallel trends is about what would have happened after 2002 without the program, which we never observe, and we only have one pre-period coefficient to check. Something else that affects only energy-intensive firms from 2002 on (such as a change in electricity prices) would still bias the estimates.</p>
+</section><section id="bonus-event-study-plot" class="level2"><h2 class="anchored" data-anchor-id="bonus-event-study-plot">Bonus: Event study plot</h2>
+<div class="cell">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">coefs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">es</span><span class="op">)</span></span>
+<span><span class="va">vc</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">es</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ev_times</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">coef_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"D:rel_time_fct"</span>, <span class="va">ev_times</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">event_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  rel_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="va">ev_times</span><span class="op">)</span>,</span>
+<span>  est      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">coefs</span><span class="op">[</span><span class="va">coef_names</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  se       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">vc</span><span class="op">[</span><span class="va">coef_names</span>, <span class="va">coef_names</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>ci_low <span class="op">=</span> <span class="va">est</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">se</span>, ci_high <span class="op">=</span> <span class="va">est</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">se</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">event_df</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">rel_time</span>, y <span class="op">=</span> <span class="va">est</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_hline</span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_vline</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_errorbar</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">ci_low</span>, ymax <span class="op">=</span> <span class="va">ci_high</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Years since the program started"</span>, y <span class="op">=</span> <span class="st">"Effect on monthly profits\n(hundred thousand $, vs. 2001)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme_minimal</span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="ps5sol_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The 95% confidence intervals for 2000 and 2002 include zero, and those for 2003 and 2004 are well above zero and do not overlap with each other. The plot shows the same pattern as the table: no difference before the program or in its first year, then a large effect that grows over time.</p>
+</section></section><section id="part-3-simplified-angrist-and-krueger-1991-replication" class="level1"><h1>Part 3: Simplified Angrist and Krueger (1991) Replication</h1>
+<section id="question-1-1" class="level2"><h2 class="anchored" data-anchor-id="question-1-1">Question 1</h2>
+<p>You can explore the data in your own different ways.</p>
+</section><section id="question-2-1" class="level2"><h2 class="anchored" data-anchor-id="question-2-1">Question 2</h2>
+<p>Shows evidence of a strong first stage</p>
+<div class="cell">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu">ggplot</span><span class="op">(</span><span class="va">dat</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">qob</span>, <span class="va">Educ</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">stat_summary</span><span class="op">(</span>fun <span class="op">=</span> <span class="va">mean</span>, geom <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">stat_summary</span><span class="op">(</span>fun.data <span class="op">=</span> <span class="va">mean_se</span>, geom <span class="op">=</span> <span class="st">"errorbar"</span>, width <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Mean years of education by quarter of birth"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Quarter of birth"</span>, y <span class="op">=</span> <span class="st">"Years of education"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">p1</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="ps5sol_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu">ggplot</span><span class="op">(</span><span class="va">dat</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">qob</span>, <span class="va">logwage</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">stat_summary</span><span class="op">(</span>fun <span class="op">=</span> <span class="va">mean</span>, geom <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">stat_summary</span><span class="op">(</span>fun.data <span class="op">=</span> <span class="va">mean_se</span>, geom <span class="op">=</span> <span class="st">"errorbar"</span>, width <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Mean log wages by quarter of birth"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Quarter of birth"</span>, y <span class="op">=</span> <span class="st">"Log wage"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">p2</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="ps5sol_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="question-3-1" class="level2"><h2 class="anchored" data-anchor-id="question-3-1">Question 3</h2>
+<div class="cell">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dat</span><span class="op">$</span><span class="va">Z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">dat</span><span class="op">$</span><span class="va">qob</span> <span class="op">==</span> <span class="st">"Q1"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Validity of the instrument:</p>
+<ul>
+<li>Relevance: The first stage plot above shows that quarter of birth affects years of education. Specifically, being born in Q1 (Jan-Mar) leads to lower average years of education compared to other quarters. This is consistent with the idea that children born earlier in the year start school at a younger age and may drop out earlier, leading to fewer years of education on average.</li>
+<li>Exogeneity: quarter of birth is potentially uncorrelated with unobservables that determine wages and are correlated with education There is no direct effect of quarter of birth on wages other than through education.</li>
+</ul></section><section id="question-4-1" class="level2"><h2 class="anchored" data-anchor-id="question-4-1">Question 4</h2>
+<div class="cell">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">first_stage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">Educ</span> <span class="op">~</span> <span class="va">Z</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">first_stage</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Educ ~ Z + age + factor(region), data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.33313 -0.24367 -0.00436  0.24341  1.27080 
+
+Coefficients:
+                        Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)           11.9430837  0.0360378 331.404  &lt; 2e-16 ***
+Z                     -0.3991040  0.0116625 -34.221  &lt; 2e-16 ***
+age                   -0.0216297  0.0008488 -25.482  &lt; 2e-16 ***
+factor(region)Midwest -0.0709166  0.0152780  -4.642 3.54e-06 ***
+factor(region)South   -0.1258614  0.0143128  -8.794  &lt; 2e-16 ***
+factor(region)West    -0.0338108  0.0163593  -2.067   0.0388 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3568 on 4994 degrees of freedom
+Multiple R-squared:  0.2787,    Adjusted R-squared:  0.278 
+F-statistic: 385.9 on 5 and 4994 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Consistent with the plot, being born in Q1 reduces years of education by about 0.39 years on average, controlling for age and region fixed effects.</p>
+<p>But we are not done, we have to test for weak IV, which we will do later.</p>
+</section><section id="question-5" class="level2"><h2 class="anchored" data-anchor-id="question-5">Question 5</h2>
+<div class="cell">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dat</span><span class="op">$</span><span class="va">Educ_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">first_stage</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">manual_second_stage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">logwage</span> <span class="op">~</span> <span class="va">Educ_hat</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">region</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">manual_second_stage</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = logwage ~ Educ_hat + age + region, data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.1855 -0.2423 -0.0007  0.2329  1.1525 
+
+Coefficients:
+               Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    1.742858   0.339489   5.134 2.95e-07 ***
+Educ_hat       0.067000   0.028481   2.352 0.018691 *  
+age            0.010056   0.001036   9.707  &lt; 2e-16 ***
+regionMidwest -0.061907   0.015027  -4.120 3.86e-05 ***
+regionSouth   -0.099866   0.014448  -6.912 5.38e-12 ***
+regionWest    -0.054734   0.015970  -3.427 0.000614 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3478 on 4994 degrees of freedom
+Multiple R-squared:  0.03442,   Adjusted R-squared:  0.03345 
+F-statistic: 35.61 on 5 and 4994 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>The average return to education is approximately 6.7% per additional year of education, controlling for age and region fixed effects when using quarter of birth as an instrument for education.</p>
+<p>However, as discussed in class, the standard errors from this manual two-stage approach are not valid, since using the fitted values from the first stage does not account for the estimation error in the first stage.</p>
+<p>We will address this using the <code>ivreg</code> function in the next question which will also allow us to formally test for weak IV.</p>
+</section><section id="question-6" class="level2"><h2 class="anchored" data-anchor-id="question-6">Question 6</h2>
+<div class="cell">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">iv</span> <span class="op">&lt;-</span> <span class="fu">ivreg</span><span class="op">(</span><span class="va">logwage</span> <span class="op">~</span> <span class="va">Educ</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">region</span> <span class="op">|</span> <span class="va">Z</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">region</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">iv</span>, diagnostics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+ivreg(formula = logwage ~ Educ + age + region | Z + age + region, 
+    data = dat)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-1.134434 -0.230608 -0.003418  0.220237  1.111106 
+
+Coefficients:
+                Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    1.7428582  0.3230204   5.396 7.15e-08 ***
+Educ           0.0669996  0.0270996   2.472 0.013456 *  
+age            0.0100564  0.0009858  10.201  &lt; 2e-16 ***
+regionMidwest -0.0619066  0.0142981  -4.330 1.52e-05 ***
+regionSouth   -0.0998656  0.0137475  -7.264 4.33e-13 ***
+regionWest    -0.0547343  0.0151953  -3.602 0.000319 ***
+
+Diagnostic tests:
+                  df1  df2 statistic p-value    
+Weak instruments    1 4994    1171.1  &lt;2e-16 ***
+Wu-Hausman          1 4993     850.2  &lt;2e-16 ***
+Sargan              0   NA        NA      NA    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3309 on 4994 degrees of freedom
+Multiple R-Squared: 0.1258, Adjusted R-squared: 0.125 
+Wald test: 39.33 on 5 and 4994 DF,  p-value: &lt; 2.2e-16 </code></pre>
+</div>
+</div>
+<p>The corresponding F-stat is well above the rule-of-thumb threshold of 10 (here it is more than a thousand), so we can reject the null of weak instrument.</p>
+<p>The IV estimate of the return to education is approximately 6.7% per additional year of education, controlling for age and region fixed effects, but now with correct standard errors.</p>
+</section><section id="question-7" class="level2"><h2 class="anchored" data-anchor-id="question-7">Question 7</h2>
+<p>This is an estimate of the local average treatment effect (LATE) for compliers affected by the instrument i.e., those whose education decisions are influenced by their quarter of birth.</p>
+<p>This is because only for those individuals whose education is affected by the instrument (compliers), the instrument uses the exogenous variation to identify the causal effect of education on wages.</p>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+<li class="nav-item">
+ Copyright 2021, Md Moshi Ul Alam. Website created using Quarto.
+  </li>  
+</ul>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
