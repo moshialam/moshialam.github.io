@@ -1007,8 +1007,8 @@ Note:                                                                *p&lt;0.1; 
 
     <script>
 
-      function styleCell_vzrnqufkn9e63mfzg53e(i, j, css_id) {
-          var table = document.getElementById("tinytable_vzrnqufkn9e63mfzg53e");
+      function styleCell_032uw886rk620s9p78z1(i, j, css_id) {
+          var table = document.getElementById("tinytable_032uw886rk620s9p78z1");
           var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
           if (cell) {
               console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
@@ -1018,7 +1018,7 @@ Note:                                                                *p&lt;0.1; 
           }
       }
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_vzrnqufkn9e63mfzg53e');
+        var table = document.getElementById('tinytable_032uw886rk620s9p78z1');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -1026,8 +1026,8 @@ Note:                                                                *p&lt;0.1; 
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_vzrnqufkn9e63mfzg53e(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_vzrnqufkn9e63mfzg53e");
+      function spanCell_032uw886rk620s9p78z1(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_032uw886rk620s9p78z1");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -1057,20 +1057,20 @@ Note:                                                                *p&lt;0.1; 
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_sealqj9b1fx3eh2m23d8',}, 
-          { positions: [ { i: 20, j: 2 }, { i: 20, j: 1 }, { i: 20, j: 3 },  ], css_id: 'tinytable_css_nw34z1rqq4t63o313zrp',}, 
-          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_n1vm3lyc7rtgbegr553g',}, 
-          { positions: [ { i: 12, j: 2 }, { i: 12, j: 1 }, { i: 12, j: 3 },  ], css_id: 'tinytable_css_k9kxwfvporgn6dk29v4e',}, 
-          { positions: [ { i: 20, j: 0 },  ], css_id: 'tinytable_css_hte61uakueccqc0berp3',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 }, { i: 17, j: 0 }, { i: 18, j: 0 }, { i: 19, j: 0 },  ], css_id: 'tinytable_css_fpea1k693mr8ssbd0e9y',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 4, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 4, j: 2 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 }, { i: 3, j: 1 }, { i: 17, j: 1 }, { i: 18, j: 1 }, { i: 19, j: 1 }, { i: 4, j: 3 }, { i: 8, j: 1 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 17, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 16, j: 1 }, { i: 9, j: 2 }, { i: 10, j: 2 }, { i: 11, j: 2 }, { i: 17, j: 3 }, { i: 13, j: 2 }, { i: 14, j: 2 }, { i: 15, j: 2 }, { i: 16, j: 2 }, { i: 9, j: 3 }, { i: 18, j: 2 }, { i: 19, j: 2 }, { i: 3, j: 3 }, { i: 8, j: 2 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 7, j: 3 }, { i: 8, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 }, { i: 11, j: 3 }, { i: 16, j: 3 }, { i: 13, j: 3 }, { i: 10, j: 3 }, { i: 15, j: 3 }, { i: 14, j: 3 }, { i: 19, j: 3 }, { i: 18, j: 3 },  ], css_id: 'tinytable_css_ai3qk654jtkqvzi304bm',}, 
-          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_8707acqk56k7htekxbr9',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_vdmd0rnp1rcrpizdj4f2',}, 
+          { positions: [ { i: 20, j: 2 }, { i: 20, j: 1 }, { i: 20, j: 3 },  ], css_id: 'tinytable_css_nybhajve47d9zezpvzbr',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_kjw97ap1gad6l9kqifr8',}, 
+          { positions: [ { i: 12, j: 2 }, { i: 12, j: 1 }, { i: 12, j: 3 },  ], css_id: 'tinytable_css_izhi2ud7wwiarojkkegt',}, 
+          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_fsit5d0o0mjmwp7l7uz9',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 }, { i: 17, j: 0 }, { i: 18, j: 0 }, { i: 19, j: 0 },  ], css_id: 'tinytable_css_cqgm8un46xddqp9mi5ew',}, 
+          { positions: [ { i: 20, j: 0 },  ], css_id: 'tinytable_css_0rlps1gowdy8ubh6kv7y',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 4, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 4, j: 2 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 }, { i: 3, j: 1 }, { i: 17, j: 1 }, { i: 18, j: 1 }, { i: 19, j: 1 }, { i: 4, j: 3 }, { i: 8, j: 1 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 17, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 16, j: 1 }, { i: 9, j: 2 }, { i: 10, j: 2 }, { i: 11, j: 2 }, { i: 17, j: 3 }, { i: 13, j: 2 }, { i: 14, j: 2 }, { i: 15, j: 2 }, { i: 16, j: 2 }, { i: 9, j: 3 }, { i: 18, j: 2 }, { i: 19, j: 2 }, { i: 3, j: 3 }, { i: 8, j: 2 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 7, j: 3 }, { i: 8, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 }, { i: 11, j: 3 }, { i: 16, j: 3 }, { i: 13, j: 3 }, { i: 10, j: 3 }, { i: 15, j: 3 }, { i: 14, j: 3 }, { i: 19, j: 3 }, { i: 18, j: 3 },  ], css_id: 'tinytable_css_0bslbq05fpby9p7lqext',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_vzrnqufkn9e63mfzg53e(cell.i, cell.j, group.css_id);
+                  styleCell_032uw886rk620s9p78z1(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1078,17 +1078,17 @@ Note:                                                                *p&lt;0.1; 
 
     <style>
       /* tinytable css entries after */
-      .table td.tinytable_css_sealqj9b1fx3eh2m23d8, .table th.tinytable_css_sealqj9b1fx3eh2m23d8 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_nw34z1rqq4t63o313zrp, .table th.tinytable_css_nw34z1rqq4t63o313zrp { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_n1vm3lyc7rtgbegr553g, .table th.tinytable_css_n1vm3lyc7rtgbegr553g { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_k9kxwfvporgn6dk29v4e, .table th.tinytable_css_k9kxwfvporgn6dk29v4e { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_hte61uakueccqc0berp3, .table th.tinytable_css_hte61uakueccqc0berp3 { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_fpea1k693mr8ssbd0e9y, .table th.tinytable_css_fpea1k693mr8ssbd0e9y { text-align: left; }
-      .table td.tinytable_css_ai3qk654jtkqvzi304bm, .table th.tinytable_css_ai3qk654jtkqvzi304bm { text-align: center; }
-      .table td.tinytable_css_8707acqk56k7htekxbr9, .table th.tinytable_css_8707acqk56k7htekxbr9 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_vdmd0rnp1rcrpizdj4f2, .table th.tinytable_css_vdmd0rnp1rcrpizdj4f2 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_nybhajve47d9zezpvzbr, .table th.tinytable_css_nybhajve47d9zezpvzbr { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_kjw97ap1gad6l9kqifr8, .table th.tinytable_css_kjw97ap1gad6l9kqifr8 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_izhi2ud7wwiarojkkegt, .table th.tinytable_css_izhi2ud7wwiarojkkegt { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_fsit5d0o0mjmwp7l7uz9, .table th.tinytable_css_fsit5d0o0mjmwp7l7uz9 { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_cqgm8un46xddqp9mi5ew, .table th.tinytable_css_cqgm8un46xddqp9mi5ew { text-align: left; }
+      .table td.tinytable_css_0rlps1gowdy8ubh6kv7y, .table th.tinytable_css_0rlps1gowdy8ubh6kv7y { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_0bslbq05fpby9p7lqext, .table th.tinytable_css_0bslbq05fpby9p7lqext { text-align: center; }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_vzrnqufkn9e63mfzg53e" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_032uw886rk620s9p78z1" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
