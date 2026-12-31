@@ -3,7 +3,7 @@
 # old links to it redirect here.
 aliases:
   - papers.html
-pagetitle: "Md Moshi Ul Alam"
+pagetitle: "Moshi Alam"
 # The photo is only referenced from raw HTML, so list it for Quarto to copy
 resources:
   - portrait.jpg
@@ -16,19 +16,19 @@ page-layout: custom
 
 <section class="home-hero" id="top">
   <img src="portrait.jpg" alt="Md Moshi Ul Alam" class="home-photo">
-  <div class="home-intro">
+  <div class="home-head">
     <h1 class="home-name">Md Moshi Ul Alam</h1>
     <p class="home-role">Assistant Professor of Economics<br><a href="https://www.clarku.edu/departments/economics/">Clark University</a></p>
-    <div class="home-links">
-      <a class="pb" href="mailto:mdalam@clarku.edu"><i class="bi bi-envelope-at" aria-hidden="true"></i> Email</a>
-      <a class="pb" href="papers/Alam_MdMoshiUl_CV.pdf"><i class="bi bi-filetype-pdf" aria-hidden="true"></i> CV (PDF)</a>
-      <a class="pb" href="https://scholar.google.com/citations?user=SWaFdk8AAAAJ"><i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar</a>
-      <a class="pb" href="https://github.com/moshialam"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
-      <a class="pb" href="https://bsky.app/profile/moshialam.bsky.social"><i class="bi bi-bluesky" aria-hidden="true"></i> Bluesky</a>
-      <a class="pb" href="https://twitter.com/MoshiAlam"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</a>
-    </div>
-    <p class="home-bio">I am a labor economist. My research fields are labor economics, public economics and applied econometrics. In my work I use both design-based (reduced-form) and model-based (structural) methods, and at times I design surveys to collect data with identifying variation. I received my PhD in Economics from the <a href="https://econ.wisc.edu/">University of Wisconsin–Madison</a>.</p>
   </div>
+  <div class="home-links">
+    <a class="pb" href="mailto:mdalam@clarku.edu"><i class="bi bi-envelope-at" aria-hidden="true"></i> Email</a>
+    <a class="pb" href="papers/Alam_MdMoshiUl_CV.pdf"><i class="bi bi-filetype-pdf" aria-hidden="true"></i> CV (PDF)</a>
+    <a class="pb" href="https://scholar.google.com/citations?user=SWaFdk8AAAAJ"><i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar</a>
+    <a class="pb" href="https://github.com/moshialam"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    <a class="pb" href="https://bsky.app/profile/moshialam.bsky.social"><i class="bi bi-bluesky" aria-hidden="true"></i> Bluesky</a>
+    <a class="pb" href="https://twitter.com/MoshiAlam"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</a>
+  </div>
+  <p class="home-bio">I am a labor economist. My research fields are labor economics, public economics and applied econometrics. In my work I use both design-based (reduced-form) and model-based (structural) methods, and at times I design surveys to collect data with identifying variation. I received my PhD in Economics from the <a href="https://econ.wisc.edu/">University of Wisconsin–Madison</a>.</p>
 </section>
 ```
 

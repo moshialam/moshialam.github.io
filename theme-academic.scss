@@ -119,40 +119,64 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); }
 }
 .home a.t:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
+// Desktop: name, links and intro on the left, photo on the right.
 .home-hero {
-  display: flex;
-  flex-direction: row-reverse;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 28px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "head  photo"
+    "links photo"
+    "bio   photo";
+  column-gap: 44px;
+  align-items: start;
   margin-top: clamp(36px, 7vw, 56px);
 }
 .home-photo {
+  grid-area: photo;
   display: block;
-  flex: none;
   width: 168px;
   height: 210px;
   object-fit: cover;
   object-position: 48% 50%;
   border-radius: 2px;
-  margin-right: auto;
 }
-.home-intro { flex: 1 1 420px; min-width: 0; }
+.home-head { grid-area: head; min-width: 0; }
+.home-hero .home-links { grid-area: links; }
 .home-name {
   margin: 0;
-  font-size: clamp(34px, 9vw, 44px);
+  font-size: 34px;
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .home-role {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 18px;
   line-height: 1.5;
   color: var(--muted);
 }
-.home-bio { margin: 14px 0 0; }
+.home-bio { grid-area: bio; margin: 14px 0 0; }
+
+// Phones: small photo with name and position beside it; links and intro below.
+@media (max-width: 640px) {
+  .home-hero {
+    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "photo head"
+      "links links"
+      "bio   bio";
+    column-gap: 18px;
+    align-items: center;
+    margin-top: 28px;
+  }
+  .home-photo { width: 100px; height: 125px; }
+  .home-name { font-size: 24px; }
+  .home-role { margin-top: 6px; font-size: 16px; }
+  .home-hero .home-links { margin-top: 12px; }
+}
 
 // ---------- Links, papers and badges ----------
 // Default look is minimal: plain text links, no cards, status as grey text.

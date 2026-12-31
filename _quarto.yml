@@ -11,7 +11,7 @@ project:
     - "!teachingmaterials/UG_intro_metrics/pssol/ps7sol.qmd"
 
 website:
-  title: "Md Moshi Ul Alam"
+  title: "Moshi Alam"
   # favicon: 
   navbar:
     pinned: true
