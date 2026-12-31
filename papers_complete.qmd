@@ -1,851 +1,204 @@
-<!-- ---
-title: "Research". purple theme: 9158A2
---- -->
-
-<style>
-/* Ensure vertical layout */
-.papers-list {
-  display: block !important;
-  width: 100%;
-}
-
-.paper-item {
-  display: block;
-  background: #FFFDF8;
-  /* background: white; */
-  border-left: 3px solid #A0522D;
-  border-radius: 8px;
-  padding: 0.5rem;
-  margin-bottom: 0rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.paper-item:hover {
-  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
-  transform: translateX(3px);
-}
-
-.paper-title-line {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: -.5rem;
-  line-height: 1.4;
-}
-
-.paper-title-line a {
-  color: #2c3e50;
-  text-decoration: none;
-}
-
-.paper-title-line a:hover {
-  color: #A0522D;
-  text-decoration: underline;
-}
-
-.paper-meta {
-  color: #6c757d;
-  /* color: black; */
-  font-style: italic;
-  margin-bottom: 0.1rem;
-  font-size: 0.95rem;
-}
-
-.paper-links {
-  margin: 0.75rem 0;
-}
-
-.btn-abstract {
-  font-family: inherit;
-  line-height: inherit;
-  display: inline-block;
-  padding: calc(0.35rem - 1px) 0.75rem;
-  background: white;
-  border: 1px solid #A0522D;
-  color: #A0522D !important;
-  border-radius: 6px;
-  text-decoration: none !important;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-/* .btn-abstract {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid #A0522D;
-  background: #A0522D;
-  color: white !important;
-  border-radius: 6px;
-  text-decoration: none !important;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
-  transition: background 0.2s ease;
-} */
-
-.btn-abstract:hover {
-  background: #8B4513;
-  color: white !important;
-}
-
-.btn-link {
-  display: inline-block;
-  padding: 0.3rem 0.7rem;
-  background: white;
-  border: 1px solid #A0522D;
-  color: #A0522D !important;
-  border-radius: 20px;
-  text-decoration: none !important;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
-  transition: all 0.2s ease;
-}
-
-.btn-link:hover {
-  background: #8B4513;
-  color: white !important;
-  /* background: rgba(145, 88, 162, 0.08); */
-}
-
-.paper-status {
-  margin-top: 0.5rem;
-}
-
-.badge-status {
-  display: inline-block;
-  padding: 0.3rem 0.65rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-right: 0.5rem;
-}
-
-.badge-rr {
-  background: #fff3e0;                  /* Warm beige - positive */
-  color: #6B4423;                      /* Dark brown */
-  /* border: 1px solid #C4A57B;           Light brown border */
-}
-
-
-.badge-accept {
-  background: #F1F8F1;
-  color: #3D6B3D;
-  /* border: 1px solid #8FAF8F; */
-}
-
-
-.badge-update {
-  background: transparent;
-  color: #6c757d;
-  padding: 0;
-  font-size: 0.75rem;
-  font-style: italic;
-}
-
-.badge-update i {
-  font-size: 0.8rem;
-  margin-right: 0.2rem;
-}
-
-.badge-jmp {
-  background: rgba(160, 82, 45, 0.1);  /* Light rust background */
-  color: #8B4513;                      /* Rich brown text */
-  border: 1px solid #A0522D;           /* Rust border */
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  margin-left: 0.5rem;
-}
-
-
-.badge-choice {
-  background: linear-gradient(135deg, #F4E4D1, #E8D0B3);  /* Warm champagne gradient */
-  color: #8B4513;                                         /* Rich brown text */
-  border: 1px solid #C19A6B;                             /* Camel/bronze border */
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-left: 0.5rem;
-  box-shadow: 0 1px 3px rgba(139, 69, 19, 0.15);        /* Subtle shadow for prestige */
-}
-
-.section-heading {
-  margin: 2.5rem 0 1.5rem 0;
-  padding: 0.75rem 1rem;
-  background: linear-gradient(to right, rgba(145, 88, 162, 0.08), transparent);
-  border-left: 4px solid #A0522D;
-  border-radius: 0 8px 8px 0;
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #2c3e50;
-}
-
-.paper-section-heading {
-  font-size: 1.45rem;
-  font-weight: 600;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  color: #2c3e50;
-}
-
-.section-heading.published {
-  background: linear-gradient(to right, rgba(173, 114, 55, 0.08), transparent);
-  border-left-color: #ad7237;
-}
-
-.section-heading.progress {
-  background: linear-gradient(to right, rgba(23, 162, 184, 0.08), transparent);
-  border-left-color: #17a2b8;
-}
-
-.paper-item.published {
-  border-left-color: #ad7237;
-  background: linear-gradient(to right, white, #FDFBF7);
-}
-
-.paper-item.in-progress {
-  border-left-color: #C4A57B;
-  opacity: 0.95;
-  background: #FAF8F5;
-}
-
-.paper-item.in-progress .paper-title-line {
-  font-style: italic;
-  color: #6c757d;
-}
-
-.journal-info {
-  margin-top: 0.5rem;
-  color: #64605f;
-  font-size: 0.95rem;
-  font-style: italic;
-}
-
-.dormant-summary {
-  cursor: pointer;
-  padding: 0.75rem 1rem;
-  background: #f8f9fa;
-  border-left: 4px solid #6c757d;
-  border-radius: 0 8px 8px 0;
-  font-weight: 600;
-  color: #6c757d;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-.dormant-summary:hover {
-  background: #e9ecef;
-}
-
-.paper-item.dormant {
-  opacity: 0.7;
-  background: #f8f9fa;
-  border-left-color: #6c757d;
-}
-
-/* Ensure no floating or grid issues */
-.papers-list::after {
-  content: "";
-  display: table;
-  clear: both;
-}
-</style>
-<style>
-/* Keep paper cards stacked vertically at every viewport width. */
-.papers-list {
-  display: block !important;
-  width: 100%;
-}
-
-.paper-item {
-  margin-bottom: 0.75rem;
-}
-
-/* Ensure navigation and dormant sections remain full width */
-.section-nav,
-.dormant-summary,
-details {
-  width: 100%;
-}
-</style>
-<style>
-
-/* For paper titles that ARE links (clickable) */
-.paper-title-line a {
-  color: #A0522D;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: all 0.2s ease;
-  text-decoration-thickness: 2px;
-}
-
-.paper-title-line a:hover {
-  color: #8B4513;
-  text-decoration: underline;
-}
-
-/* For paper titles that are NOT links (plain text) */
-.paper-title-line {
-  color: #2c3e50;  /* Dark gray - indicates not clickable */
-}
-
-/* Alternative: Make non-linked titles even more distinct */
-.paper-title-line:not(:has(a)) {
-  color: #6c757d;  /* Lighter gray for non-linked titles */
-}
-
-/* Optional: Add a small icon after linked papers */
-.paper-title-line a::after {
-  content: " 🔗";  /* or use → ↗ 📄 */
-  font-size: 0.8em;
-  opacity: 0.5;
-  margin-left: 0.25rem;
-}
-</style>
-
-
-
-<style>
-/* BibTeX citation button styling */
-
-/* Toast notification for copy confirmation */
-.copy-toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #28a745;
-  color: white;
-  padding: 0.75rem 1.25rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 9999;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.copy-toast.show {
-  opacity: 1;
-}
-
-.copy-toast i {
-  font-size: 1.1rem;
-}
-
-/* Optional: Modal for showing BibTeX (if you want to show it before copying) */
-.bibtex-modal-content {
-  font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 6px;
-  border: 1px solid #dee2e6;
-  white-space: pre-wrap;
-  line-height: 1.4;
-  color: #495057;
-}
-</style>
-
-<style>
-/* "Show: All work | Published | Working papers | In progress" */
-.workfilter {
-  margin: 1rem 0 0.5rem;
-  color: #6c757d;
-}
-
-.workfilter button {
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  color: #A0522D;
-}
-
-.workfilter button:hover {
-  color: #8B4513;
-  text-decoration: underline;
-}
-
-.workfilter button[aria-pressed="true"] {
-  color: #2c3e50;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: default;
-}
-
-.workfilter .bar {
-  padding: 0 0.4rem;
-  color: #C4A57B;
-}
-</style>
-
-<!-- Add this JavaScript section before your papers list -->
-<script>
-// BibTeX citations for all papers
-const bibtexCitations = {
-  workerdisc: `@article{alam2026employee,
-  title = {Worker-Side Discrimination: Beliefs and Preferences},
-  author = {Alam, Md Moshi Ul and Mookerjee, Mehreen and Roy, Sanket},
-  journal = {Quantitative Economics},
-  volume = {17},
-  number = {4},
-  pages = {1033--1102},
-  year = {2026},
-  publisher = {Econometric Society},
-  doi = {10.3982/QE2409}
-}`,
-
-  sanitation: `@article{agarwal2024unintended,
-  title = {The Unintended Benefits of Women's Empowerment on Household Sanitation},
-  author = {Agarwal, Monica and Alam, Md Moshi Ul},
-  year = {2024},
-  month = {October},
-  note = {Forthcoming at Journal of Human Resources. Available at SSRN: https://ssrn.com/abstract=4992568},
-  doi = {10.2139/ssrn.4992568}
-}`,
-
-  payequity: `@article{alam2025labor,
-  title = {Equal Pay for Equal Work: Wage Gaps and Incidence Across Workers},
-  author = {Alam, Md Moshi Ul and Lehrer, Steven and Pereira, Nuno Souso},
-  year = {2025},
-  note = {Working Paper}
-}`,
-
-  placebased: `@article{alam2026optimal,
-  title = {Optimal Place-Based Transfers: Theory, Identification and a New Survey for Measurement},
-  author = {Alam, Md Moshi Ul and Davis, Morris and Gregory, Jesse},
-  year = {2026},
-  note = {Working Paper. Available at SSRN: https://ssrn.com/abstract=7192721}
-}`,
-
-  divorce: `@article{meyer2022increases,
-  title = {Increases in Shared Custody After Divorce in the United States},
-  author = {Meyer, Daniel and Alam, Md Moshi Ul and Carlson, Marcia},
-  journal = {Demographic Research},
-  volume = {46},
-  number = {38},
-  pages = {1137--1162},
-  year = {2022},
-  doi = {10.4054/DemRes.2022.46.38}
-}`
-};
-
-// Function to copy BibTeX to clipboard
-function copyBibTeX(paperId) {
-  const bibtex = bibtexCitations[paperId];
-  
-  if (!bibtex) {
-    showToast('Citation not available', 'error');
-    return;
-  }
-  
-  // Use modern clipboard API if available, fallback to older method
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(bibtex).then(() => {
-      showToast('BibTeX copied to clipboard!');
-    }).catch(() => {
-      fallbackCopy(bibtex);
-    });
-  } else {
-    fallbackCopy(bibtex);
-  }
-}
-
-// Fallback copy method for older browsers
-function fallbackCopy(text) {
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  textarea.style.pointerEvents = 'none';
-  document.body.appendChild(textarea);
-  
-  textarea.select();
-  
-  try {
-    document.execCommand('copy');
-    showToast('BibTeX copied to clipboard!');
-  } catch (err) {
-    showToast('Failed to copy', 'error');
-  }
-  
-  document.body.removeChild(textarea);
-}
-
-// Function to show toast notification
-function showToast(message, type = 'success') {
-  // Remove existing toast if any
-  const existingToast = document.querySelector('.copy-toast');
-  if (existingToast) {
-    existingToast.remove();
-  }
-  
-  // Create new toast
-  const toast = document.createElement('div');
-  toast.className = 'copy-toast';
-  
-  const icon = type === 'success' ? 'check-circle-fill' : 'exclamation-circle-fill';
-  const bgColor = type === 'success' ? '#28a745' : '#dc3545';
-  
-  toast.style.background = bgColor;
-  toast.innerHTML = `<i class="bi bi-${icon}"></i> ${message}`;
-  document.body.appendChild(toast);
-  
-  // Show toast
-  setTimeout(() => toast.classList.add('show'), 10);
-  
-  // Hide and remove toast after 3 seconds
-  setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 300);
-  }, 3000);
-}
-</script>
-
-
-
-<!-- The abstract dialogs must stay ABOVE the first #### heading. Quarto wraps
-     each heading and everything after it in a <section>; placed after the
-     last heading they end up inside the Dormant Papers section, which the
-     work filter hides, so abstracts opened invisibly under Published,
-     Working papers or In progress. -->
-<!-- ============================================================= -->
-<!-- MODAL/POPUP DEFINITIONS SECTION -->
-<!-- ============================================================= -->
-
-```{ojs}
-//| echo: false
-//| include: false
-
-// Initialize micromodal for popup abstracts
-micro = require("micromodal@0.4.10");
-
-// Abstract links are <button>s, not <a href="#">: Quarto's smooth-scroll
-// intercepts same-page anchors and swallows the click before Micromodal
-// sees it. Both await* options stay false: they make Micromodal wait for an
-// animationend event, which never fires when motion is reduced, leaving the
-// dialog stuck open.
-micro.init({
-  awaitOpenAnimation: false,
-  awaitCloseAnimation: false
-});
-
-// Micromodal 0.4.10 recognises Escape only by the deprecated keyCode 27.
-// Also close on event.key, so Escape works wherever keyCode isn't set;
-// events that do carry 27 are left to Micromodal so nothing closes twice.
-// Close by clicking the dialog's own close button, NOT micro.close(id):
-// close(id) re-points Micromodal's shared instance at that dialog, after
-// which another paper's Abstract button opens the wrong abstract.
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.keyCode === 27) return;
-  const open = document.querySelector(".micromodal-slide.is-open");
-  if (open) open.querySelector(".modal__close").click();
-});
-```
-
-<!-- Abstract Modal: Divorce -->
-:::::: {#abs_divorce .modal .micromodal-slide aria-hidden="true"}
-::::: {.modal__overlay tabindex="-1" data-micromodal-close="true"}
-:::: {.modal__container role="dialog" aria-modal="true" aria-labelledby="abs_divorce-title"}
-
-<button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-
-::: {.modal__header}
-### Increases in shared custody after divorce in the United States {#abs_divorce-title}
-*with Daniel Meyer and Marcia Carlson*
-:::
-
-::: {.modal__content}
-This paper provides new evidence on the time trend in shared physical custody after divorce in the U.S., using eight waves of data from the Current Population Survey - Child Support Supplement. We find that the likelihood of shared custody more than doubled between divorces that occurred before 1985 and those in 2010-2014, from 12% to 28%. We show that non-Hispanic Whites and those who are more socioeconomically advantaged are more likely to have shared custody. Using more formal methods we show that the increase cannot be explained by changes in the characteristics of those divorcing; instead, we infer that this is the result of changing norms and policies that favor shared custody. Finally, this paper complements previous analyses using court record data from Wisconsin and shows that while the rate of shared custody in Wisconsin is higher than the national rate, a large increase over time has occurred in the nation as well as in Wisconsin. These changing patterns have important implications for children's living arrangements and for the parental investments that children receive after their parents' divorce.
-:::
-
-::::
-:::::
-::::::
-
-<!-- Abstract Modal: Pay Equity (commented out until the updated draft is posted)
-:::::: {#abs_payequity .modal .micromodal-slide aria-hidden="true"}
-::::: {.modal__overlay tabindex="0" data-micromodal-close="true"}
-:::: {.modal__container role="dialog" aria-modal="true" aria-labelledby="abs_payequity-title"}
-
-<button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-
-::: {.modal__header}
-### Labor Market Consequences of Pay-Equity Laws {#abs_payequity-title}
-*with Steven Lehrer and Nuno Souso Pereira*
-:::
-
-::: {.modal__content}
-Limited policy variation, data constraints in defining 'equal work', and compliance issues have prevented rigorous causal analysis of pay equity laws. We address these challenges using Portugal's 2018 legislation, which penalized firms with over 250 employees for gender wage gaps exceeding 5%. Using administrative data that links employees to industry-defined job titles within firms, we analyze its impact both within and between genders using an event study design. We find the law achieved its intended effects in some areas while generating unintended consequences in others. Jobs with initial gaps exceeding 5% saw a 9% reduction, mainly through slower male wage growth. A small fraction of jobs with negative gaps saw reduced female wage growth, closing the gap by half. However, gaps in jobs initially between 0-5% unexpectedly widened by 21% due to slower female wage growth. These unintended consequences are more pronounced in male-dominated industries and cannot be explained by productivity differences. Further, we find that firms did not change their size to evade the law, nor did it impact job gender composition, or hours worked. Our findings reveal both intended and unintended consequences of pay equity laws implemented with uniform regulatory targets: while the 5% target effectively reduced large disparities, it inadvertently widened gaps below the threshold as firms, with enforcement rules now clarified, strategically adjusted wages but not employment, offering crucial insights for policy design in achieving "equal pay for equal work".
-:::
-
-::::
-:::::
-::::::
--->
-
-<!-- Abstract Modal: Worker Discrimination -->
-:::::: {#abs_workerdisc .modal .micromodal-slide aria-hidden="true"}
-::::: {.modal__overlay tabindex="0" data-micromodal-close="true"}
-:::: {.modal__container role="dialog" aria-modal="true" aria-labelledby="abs_workerdisc-title"}
-
-<button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-
-::: {.modal__header}
-### Worker-Side Discrimination: Beliefs and Preferences {#abs_workerdisc-title}
-*with Mehreen Mookerjee and Sanket Roy*
-:::
-
-::: {.modal__content}
-When agents choose among options with unobserved attributes to maximize expected utility, their choices conflate preferences with beliefs about those attributes. We develop a novel theory-driven identification strategy for such settings, showing that compensating differentials separately identify beliefs from preferences. Noting that workers’ preferences and beliefs shape labor market outcomes, yet remain understudied, we apply our method to provide the first evidence on the distribution of workers’ preferences over manager gender, and their beliefs about managers’ mentoring ability. In the absence of information on manager mentoring ability, workers are indifferent to manager gender. However, upon receiving information on manager mentorship ability, workers prefer to work for female managers, willing to forgo 1.7% of average annual wages. Hence, absent additional information, workers believe female managers are worse mentors (1.6% wage equivalent). Non-parametric estimates of the distributions reveal that 75% prefer female managers with mentoring information, and 67% believe male managers are better mentors absent information. Machine learning algorithms show that individuals with higher education are less likely to hold such beliefs. These beliefs are primarily driven by perceptions that women are less competent. Evidence suggests these beliefs are biased, highlighting scope for information-based policy interventions.
-:::
-
-::::
-:::::
-::::::  
-
-<!-- Abstract Modal: Sanitation -->
-:::::: {#abs_sanitation .modal .micromodal-slide aria-hidden="true"}
-::::: {.modal__overlay tabindex="0" data-micromodal-close="true"}
-:::: {.modal__container role="dialog" aria-modal="true" aria-labelledby="abs_sanitation-title"}
-
-<button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-
-::: {.modal__header}
-### The Unintended Benefits of Women's Empowerment on Household Sanitation {#abs_sanitation-title}
-*with Monica Agarwal*
-:::
-
-::: {.modal__content}
-Existing research shows that women benefit more from private toilets, but misperceptions about the net benefits from toilets and lack of women's decision-making power can hinder toilet adoption by households. In this paper, we explore a novel link between household sanitation and policies that empower women. We show that a policy aimed at improving women's property inheritance rights in India led to an increase in toilet adoption in the households of treated cohorts by at least 10%. Prior literature shows mixed evidence on whether the policy increased women's inheritance, but shows that the policy had significant indirect effects, such as improving women's education. To generate empirical tests for the mechanisms driving our main results, we build a discrete choice model with idiosyncratic household preference shocks that produces policy-relevant complementarity between women's education and decision-making power in adoption of a household public good valued more by women. Using a heterogeneity-robust event-study design, we find that, consistent with our model, the increase in toilet adoption is concentrated in states where the policy boosted women's education—plausibly reducing misperceptions about the benefits of toilets—and increased women's decision-making power. Our findings highlight that policies empowering women can yield unintended benefits beyond their original scope---while we document improvements in toilet coverage, the implications extend to other household investments where women's preferences are stronger, but various frictions limit adoption.
-:::
-
-::::
-:::::
-::::::
-
-<!-- Abstract Modal: Place-based -->
-:::::: {#abs_placebased .modal .micromodal-slide aria-hidden="true"}
-::::: {.modal__overlay tabindex="0" data-micromodal-close="true"}
-:::: {.modal__container role="dialog" aria-modal="true" aria-labelledby="abs_placebased-title"}
-
-<button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-
-::: {.modal__header}
-### Optimal Place-Based Transfers: Theory, Identification and a New Survey for Measurement {#abs_placebased-title}
-*with Morris Davis and Jesse Gregory*
-:::
-
-::: {.modal__content}
-The optimal redistribution of income across locations is determined by two sufficient statistics: location by location, the average marginal utility of income and the average tax paid by residents in substitute locations that receive individuals migrating in response to a marginal tax change. We show that location-choice data do not identify average marginal utilities without strong restrictions on preferences and that standard data sets are insufficient to identify the cross-location elasticities that pin down the average tax of substitute locations. We design and field a unique nationally representative survey that allows for heterogeneity in preferences, and develop a method to aggregate survey responses to recover both sufficient statistics for 270 U.S. locations. We estimate large variation in the average marginal utility of income and strong regional substitution patterns. Optimal place-based taxes and transfers involve substantially more redistribution across locations than implied by policy rules resulting from common specifications of preferences.
-<!-- We address a fundamental identification challenge in optimal place-based redistribution policy design: characterizing how marginal utility of income (MU) varies across locations. We show that MU is not identified from location choice data alone, even with full-support location-specific instruments that generate arbitrarily large positive or negative income shifts in every location. To overcome this challenge, we design and implement a nationally representative survey that directly elicits location-specific MUs and recovers how respondents would substitute across locations when relative net incomes change, using respondent-specific feasible choice sets. We characterize optimal place-based transfers using both a sufficient-statistics approach with an iterative algorithm for marginal policies, and a structural model with heterogeneous types and non-separable preferences for non-marginal policies. Although location is often treated as a tag for types (such as skill groups), we find that nearly half of the cross-metro variation in the planner’s welfare weights—and thus the motive to redistribute—comes from within-person and within-skill-group differences in marginal utility across locations, identified only through our survey. We find that optimal policy is substantially more nuanced than a simple redistribution from high-wage to low-wage locations. -->
-:::
-
-::::
-:::::
-::::::
-
-<p class="workfilter">Show:
-<button type="button" data-filter="all" aria-pressed="true">All work</button><span class="bar">|</span>
-<button type="button" data-filter="published" aria-pressed="false">Published</button><span class="bar">|</span>
-<button type="button" data-filter="working" aria-pressed="false">Working papers</button><span class="bar">|</span>
-<button type="button" data-filter="progress" aria-pressed="false">In progress</button>
+<!-- Papers list for the home page (included by index.qmd).
+     Styles live in theme-academic.scss (.home, .pcard, .ob, .pill, .bs, .bj ...). -->
+
+```{=html}
+<p class="workfilter" id="research">Show:
+<button type="button" class="tb" data-filter="all" aria-pressed="true">All work</button><span class="bar" aria-hidden="true">|</span>
+<button type="button" class="tb" data-filter="published" aria-pressed="false">Published</button><span class="bar" aria-hidden="true">|</span>
+<button type="button" class="tb" data-filter="working" aria-pressed="false">Working papers</button><span class="bar" aria-hidden="true">|</span>
+<button type="button" class="tb" data-filter="progress" aria-pressed="false">In progress</button>
 </p>
 
-#### <i class="bi bi-bookmark-check"></i> Working Papers {#working-papers .paper-section-heading data-state="working"}
-
-<div class="papers-list">
-
-
-<div data-state="working" class="paper-item">
-<div class="paper-title-line">
-<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7192721">Optimal Place-Based Transfers: Theory, Identification and a New Survey for Measurement</a>
+<section data-state="working">
+<h2 class="home-section-label">Working papers</h2>
+<article class="pcard" data-state="working">
+<h3 class="paper-title"><a class="t" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7192721">Optimal Place-Based Transfers: Theory, Identification and a New Survey for Measurement</a></h3>
+<div class="paper-meta">with <span class="coauthors">Morris Davis and Jesse Gregory</span> <span class="bs">Under review</span></div>
+<div class="paper-actions">
+<button type="button" class="ob" data-toggle="abs-pb" aria-controls="abs-pb" aria-expanded="false">Abstract</button>
+<a class="pill" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7192721">SSRN</a>
+<button type="button" class="ob" data-toggle="bib-pb" aria-controls="bib-pb" aria-expanded="false"><i class="bi bi-clipboard" aria-hidden="true"></i> Cite (BibTeX)</button>
 </div>
-<div class="paper-meta">with Morris Davis and Jesse Gregory</div>
-<div class="paper-status">
-<span><button type="button" data-micromodal-trigger="abs_placebased" class="btn-abstract">Abstract</button></span>
-<button onclick="copyBibTeX('placebased')" class="btn-abstract" title="Copy BibTeX citation">
-  <i class="bi bi-clipboard"></i> Cite (BibTeX)
-</button>
-<span class="badge-status badge-rr">Under Review</span>
+<p class="paper-abstract" id="abs-pb" hidden>The optimal redistribution of income across locations is determined by two sufficient statistics: location by location, the average marginal utility of income and the average tax paid by residents in substitute locations that receive individuals migrating in response to a marginal tax change. We show that location-choice data do not identify average marginal utilities without strong restrictions on preferences and that standard data sets are insufficient to identify the cross-location elasticities that pin down the average tax of substitute locations. We design and field a unique nationally representative survey that allows for heterogeneity in preferences, and develop a method to aggregate survey responses to recover both sufficient statistics for 270 U.S. locations. We estimate large variation in the average marginal utility of income and strong regional substitution patterns. Optimal place-based taxes and transfers involve substantially more redistribution across locations than implied by policy rules resulting from common specifications of preferences.</p>
+<div class="paper-bibtex" id="bib-pb" hidden><button type="button" class="bib-copy" aria-label="Copy BibTeX" title="Copy BibTeX"><i class="bi bi-clipboard" aria-hidden="true"></i></button><pre>@article{alam2026optimal,
+  title  = {Optimal Place-Based Transfers: Theory, Identification and a New Survey for Measurement},
+  author = {Alam, Md Moshi Ul and Davis, Morris and Gregory, Jesse},
+  year   = {2026},
+  note   = {Working paper. Available at SSRN: https://ssrn.com/abstract=7192721}
+}</pre></div>
+</article>
+<article class="pcard" data-state="working">
+<h3 class="paper-title">Equal Pay for Equal Work: Wage Gaps and Incidence Across Workers</h3>
+<div class="paper-meta">with <span class="coauthors">Steven Lehrer and Nuno Souso Pereira</span> <span class="bs">Updated draft coming soon</span> <span class="bj">Postdoc JMP</span></div>
+<div class="paper-actions">
+<button type="button" class="ob" data-toggle="bib-ep" aria-controls="bib-ep" aria-expanded="false"><i class="bi bi-clipboard" aria-hidden="true"></i> Cite (BibTeX)</button>
 </div>
-</div>
+<div class="paper-bibtex" id="bib-ep" hidden><button type="button" class="bib-copy" aria-label="Copy BibTeX" title="Copy BibTeX"><i class="bi bi-clipboard" aria-hidden="true"></i></button><pre>@article{alam2025labor,
+  title  = {Equal Pay for Equal Work: Wage Gaps and Incidence Across Workers},
+  author = {Alam, Md Moshi Ul and Lehrer, Steven and Pereira, Nuno Souso},
+  year   = {2025},
+  note   = {Working paper}
+}</pre></div>
+</article>
+</section>
 
+<section data-state="published">
+<h2 class="home-section-label">Publications</h2>
+<article class="pcard" data-state="published">
+<h3 class="paper-title"><a class="t" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/11/01/Worker-Side-Discrimination-Beliefs-and-Preferences">Worker-Side Discrimination: Beliefs and Preferences</a></h3>
+<div class="paper-meta">with <span class="coauthors">Mehreen Mookerjee and Sanket Roy</span> · <span class="venue"><i>Quantitative Economics</i> 17(4), 2026: 1033–1102</span> <span class="bj">PhD JMP</span></div>
+<div class="paper-actions">
+<button type="button" class="ob" data-toggle="abs-wsd" aria-controls="abs-wsd" aria-expanded="false">Abstract</button>
+<a class="pill" href="papers/OA_Alam_JMP_QE.pdf">Online appendix</a>
+<button type="button" class="ob" data-toggle="bib-wsd" aria-controls="bib-wsd" aria-expanded="false"><i class="bi bi-clipboard" aria-hidden="true"></i> Cite (BibTeX)</button>
+</div>
+<p class="paper-abstract" id="abs-wsd" hidden>When agents choose among options with unobserved attributes to maximize expected utility, their choices conflate preferences with beliefs about those attributes. We develop a novel theory-driven identification strategy for such settings, showing that compensating differentials separately identify beliefs from preferences. Noting that workers’ preferences and beliefs shape labor market outcomes, yet remain understudied, we apply our method to provide the first evidence on the distribution of workers’ preferences over manager gender, and their beliefs about managers’ mentoring ability. In the absence of information on manager mentoring ability, workers are indifferent to manager gender. However, upon receiving information on manager mentorship ability, workers prefer to work for female managers, willing to forgo 1.7% of average annual wages. Hence, absent additional information, workers believe female managers are worse mentors (1.6% wage equivalent). Non-parametric estimates of the distributions reveal that 75% prefer female managers with mentoring information, and 67% believe male managers are better mentors absent information. Machine learning algorithms show that individuals with higher education are less likely to hold such beliefs. These beliefs are primarily driven by perceptions that women are less competent. Evidence suggests these beliefs are biased, highlighting scope for information-based policy interventions.</p>
+<div class="paper-bibtex" id="bib-wsd" hidden><button type="button" class="bib-copy" aria-label="Copy BibTeX" title="Copy BibTeX"><i class="bi bi-clipboard" aria-hidden="true"></i></button><pre>@article{alam2026employee,
+  title     = {Worker-Side Discrimination: Beliefs and Preferences},
+  author    = {Alam, Md Moshi Ul and Mookerjee, Mehreen and Roy, Sanket},
+  journal   = {Quantitative Economics},
+  volume    = {17},
+  number    = {4},
+  pages     = {1033--1102},
+  year      = {2026},
+  doi       = {10.3982/QE2409}
+}</pre></div>
+</article>
+<article class="pcard" data-state="published">
+<h3 class="paper-title"><a class="t" href="papers/Agarwal_Alam_sanitation.pdf">The Unintended Benefits of Women’s Empowerment on Household Sanitation</a></h3>
+<div class="paper-meta">with <span class="coauthors">Monica Agarwal</span> · <span class="venue">Accepted at <i>Journal of Human Resources</i></span></div>
+<div class="paper-actions">
+<button type="button" class="ob" data-toggle="abs-san" aria-controls="abs-san" aria-expanded="false">Abstract</button>
+<a class="pill" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4992568">SSRN</a>
+<button type="button" class="ob" data-toggle="bib-san" aria-controls="bib-san" aria-expanded="false"><i class="bi bi-clipboard" aria-hidden="true"></i> Cite (BibTeX)</button>
+</div>
+<p class="paper-abstract" id="abs-san" hidden>Existing research shows that women benefit more from private toilets, but misperceptions about the net benefits from toilets and lack of women’s decision-making power can hinder toilet adoption by households. In this paper, we explore a novel link between household sanitation and policies that empower women. We show that a policy aimed at improving women’s property inheritance rights in India led to an increase in toilet adoption in the households of treated cohorts by at least 10%. Prior literature shows mixed evidence on whether the policy increased women’s inheritance, but shows that the policy had significant indirect effects, such as improving women’s education. To generate empirical tests for the mechanisms driving our main results, we build a discrete choice model with idiosyncratic household preference shocks that produces policy-relevant complementarity between women’s education and decision-making power in adoption of a household public good valued more by women. Using a heterogeneity-robust event-study design, we find that, consistent with our model, the increase in toilet adoption is concentrated in states where the policy boosted women’s education—plausibly reducing misperceptions about the benefits of toilets—and increased women’s decision-making power. Our findings highlight that policies empowering women can yield unintended benefits beyond their original scope—while we document improvements in toilet coverage, the implications extend to other household investments where women’s preferences are stronger, but various frictions limit adoption.</p>
+<div class="paper-bibtex" id="bib-san" hidden><button type="button" class="bib-copy" aria-label="Copy BibTeX" title="Copy BibTeX"><i class="bi bi-clipboard" aria-hidden="true"></i></button><pre>@article{agarwal2024unintended,
+  title  = {The Unintended Benefits of Women's Empowerment on Household Sanitation},
+  author = {Agarwal, Monica and Alam, Md Moshi Ul},
+  year   = {2024},
+  note   = {Forthcoming at Journal of Human Resources},
+  doi    = {10.2139/ssrn.4992568}
+}</pre></div>
+</article>
+<article class="pcard" data-state="published">
+<h3 class="paper-title"><a class="t" href="https://www.demographic-research.org/volumes/vol46/38/default.htm">Increases in Shared Custody after Divorce in the United States</a></h3>
+<div class="paper-meta">with <span class="coauthors">Daniel Meyer and Marcia Carlson</span> · <span class="venue"><i>Demographic Research</i> 46(38), 2022: 1137–1162</span> <span class="bj ch">Editor’s Choice</span></div>
+<div class="paper-actions">
+<button type="button" class="ob" data-toggle="abs-div" aria-controls="abs-div" aria-expanded="false">Abstract</button>
+<a class="pill" href="https://www.demographic-research.org/volumes/vol46/38/default.htm">Replication files</a>
+<button type="button" class="ob" data-toggle="bib-div" aria-controls="bib-div" aria-expanded="false"><i class="bi bi-clipboard" aria-hidden="true"></i> Cite (BibTeX)</button>
+</div>
+<p class="paper-abstract" id="abs-div" hidden>This paper provides new evidence on the time trend in shared physical custody after divorce in the U.S., using eight waves of data from the Current Population Survey – Child Support Supplement. We find that the likelihood of shared custody more than doubled between divorces that occurred before 1985 and those in 2010–2014, from 12% to 28%. We show that non-Hispanic Whites and those who are more socioeconomically advantaged are more likely to have shared custody. Using more formal methods we show that the increase cannot be explained by changes in the characteristics of those divorcing; instead, we infer that this is the result of changing norms and policies that favor shared custody. Finally, this paper complements previous analyses using court record data from Wisconsin and shows that while the rate of shared custody in Wisconsin is higher than the national rate, a large increase over time has occurred in the nation as well as in Wisconsin. These changing patterns have important implications for children’s living arrangements and for the parental investments that children receive after their parents’ divorce.</p>
+<div class="paper-bibtex" id="bib-div" hidden><button type="button" class="bib-copy" aria-label="Copy BibTeX" title="Copy BibTeX"><i class="bi bi-clipboard" aria-hidden="true"></i></button><pre>@article{meyer2022increases,
+  title   = {Increases in Shared Custody After Divorce in the United States},
+  author  = {Meyer, Daniel and Alam, Md Moshi Ul and Carlson, Marcia},
+  journal = {Demographic Research},
+  volume  = {46},
+  number  = {38},
+  pages   = {1137--1162},
+  year    = {2022}
+}</pre></div>
+</article>
+</section>
 
-<div data-state="working" class="paper-item">
-<div class="paper-title-line">
-<strong>Equal Pay for Equal Work: Wage Gaps and Incidence Across Workers</strong>
+<section data-state="progress">
+<h2 class="home-section-label">Research in progress</h2>
+<div class="pcard ip">
+<h3 class="paper-title">Spatial Inequality and School Choice Mechanisms</h3>
+<div class="paper-meta">with <span class="coauthors">Monica Agarwal, Chao Fu, and YingHua He</span></div>
 </div>
-<div class="paper-meta">with Steven Lehrer and Nuno Souso Pereira</div>
-<div class="paper-status">
-<span class="badge-status badge-rr">Updated draft coming soon</span>
-<span class="badge-jmp">Post-doc JMP</span>
+<div class="pcard ip">
+<h3 class="paper-title">Labor Market Inequality and Collective Bargaining Agreements</h3>
+<div class="paper-meta">with <span class="coauthors">Steven Lehrer and Nuno Souso Pereira</span></div>
 </div>
-<div class="paper-links">
-<!-- Abstract hidden until the updated draft is posted
-<span><button type="button" data-micromodal-trigger="abs_payequity" class="btn-abstract">Abstract</button></span>
--->
-<button onclick="copyBibTeX('payequity')" class="btn-abstract" title="Copy BibTeX citation">
-  <i class="bi bi-clipboard"></i> Cite (BibTeX)
-</button>
-</div>
-</div>
+</section>
 
+<section data-state="dormant">
+<h2 class="home-section-label tight">Dormant papers</h2>
+<button type="button" class="db" data-toggle="dormant-list" aria-controls="dormant-list" aria-expanded="false" data-label-open="Hide dormant papers" data-label-closed="Click to view dormant papers"><i class="bi bi-archive" aria-hidden="true"></i> <span class="db-label">Click to view dormant papers</span></button>
+<div class="pcard dm" id="dormant-list" hidden>
+<h3 class="paper-title">Identification in Models of Discrimination</h3>
+<div class="paper-meta">Subsumed in my PhD job market paper, “Worker-Side Discrimination: Beliefs and Preferences”</div>
 </div>
-
-
-
-#### <i class="bi bi-bookmark-check-fill"></i> Publications/Accepted {#publications .paper-section-heading data-state="published"}
-
-<div data-state="published" class="paper-item">
-<div class="paper-title-line">
-<a href="https://www.econometricsociety.org/publications/quantitative-economics/2026/11/01/Worker-Side-Discrimination-Beliefs-and-Preferences">Worker-Side Discrimination: Beliefs and Preferences</a>
-</div>
-<div class="paper-meta">with Mehreen Mookerjee and Sanket Roy</div>
-<div class="paper-status">
-<div class="journal-info">
-<i class="bi bi-journal-text"></i> ***Quantitative Economics*** 17(4) 2026: 1033-1102
-<span class="badge-jmp">PhD JMP</span>
-</div>
-</div>
-<div class="paper-links">
-<span><button type="button" data-micromodal-trigger="abs_workerdisc" class="btn-abstract">Abstract</button></span>
-<a href="papers/OA_Alam_JMP_QE.pdf" class="btn-link">Online Appendix</a>
-<button onclick="copyBibTeX('workerdisc')" class="btn-abstract" title="Copy BibTeX citation">
-  <i class="bi bi-clipboard"></i> Cite (BibTeX)
-</button>
-</div>
-</div>
-
-<div data-state="published" class="paper-item">
-<div class="paper-title-line">
-<a href="papers/Agarwal_Alam_sanitation.pdf">The Unintended Benefits of Women's Empowerment on Household Sanitation</a>
-</div>
-<div class="paper-meta">with Monica Agarwal</div>
-<div class="paper-status">
-<!-- <span class="badge-status badge-accept">Accepted at ***Journal of Human Resources***</span> -->
-<div class="journal-info">
-<i class="bi bi-journal-text"></i> Accepted at ***Journal of Human Resources***
-</div>
-</div>
-<div class="paper-links">
-<span><button type="button" data-micromodal-trigger="abs_sanitation" class="btn-abstract">Abstract</button></span>
-<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4992568" class="btn-link">SSRN</a>
-<button onclick="copyBibTeX('sanitation')" class="btn-abstract" title="Copy BibTeX citation">
-  <i class="bi bi-clipboard"></i> Cite (BibTeX)
-</button>
-</div>
-</div>
-
-
-<div class="papers-list">
-
-<div data-state="published" class="paper-item published">
-<div class="paper-title-line">
-<a href="https://www.demographic-research.org/volumes/vol46/38/default.htm">Increases in shared custody after divorce in the United States</a>
-</div>
-<div class="paper-meta">with Daniel Meyer and Marcia Carlson</div>
-<div class="journal-info">
-<i class="bi bi-journal-text"></i> Demographic Research 46(38) 2022: 1137-1162 <span class="badge-choice"> Editor's Choice Article</span>
-</div>
-<div class="paper-links">
-<span><button type="button" data-micromodal-trigger="abs_divorce" class="btn-abstract">Abstract</button></span>
-<a href="https://www.demographic-research.org/volumes/vol46/38/default.htm" class="btn-link">Replication</a>
-<button onclick="copyBibTeX('divorce')" class="btn-abstract" title="Copy BibTeX citation">
-  <i class="bi bi-clipboard"></i> Cite (BibTeX)
-</button>
-</div>
-</div>
-
-
-
-</div>
-
-
-
-#### <i class="bi bi-bookmark"></i> Research in Progress {#research-in-progress .paper-section-heading data-state="progress"}
-
-<div class="papers-list">
-
-<div data-state="progress" class="paper-item in-progress">
-<div class="paper-title-line">
-<strong>Spatial Inequality and School Choice Mechanisms</strong>
-</div>
-<div class="paper-meta">with Monica Agarwal, Chao Fu, and YingHua He</div>
-</div>
-
-<div data-state="progress" class="paper-item in-progress">
-<div class="paper-title-line">
-<strong>Labor Market Inequality and Collective Bargaining Agreements</strong>
-</div>
-<div class="paper-meta">with Steven Lehrer and Nuno Souso Pereira</div>
-</div>
-
-
-</div>
-
-#### Dormant Papers {#dormant-papers data-state="dormant"}
-
-<details data-state="dormant">
-<summary class="dormant-summary">
-<i class="bi bi-archive"></i> Click to view dormant papers
-</summary>
-
-<div class="papers-list" style="margin-top: 1rem;">
-
-<div class="paper-item dormant">
-<div class="paper-title-line">
-<strong>Identification in Models of Discrimination</strong>
-</div>
-<div class="paper-meta">
-[Subsumed in PhD job market paper "Worker-Side Discrimination: Beliefs and Preferences"]
-</div>
-</div>
-
-</div>
-</details>
-
-<!-- Load Font Awesome for icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-<!-- ============================================================= -->
-<!-- Work filter: "Show: All work | Published | ..."               -->
-<!-- ============================================================= -->
+</section>
 
 <script>
+// Abstract / BibTeX / dormant toggles, and the "Show:" filter.
 (function () {
   function init() {
+    document.querySelectorAll('.home [data-toggle]').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('data-toggle'));
+      if (!panel) return;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+        var label = btn.getAttribute(open ? 'data-label-closed' : 'data-label-open');
+        var target = btn.querySelector('.db-label');
+        if (label && target) target.textContent = label;
+      });
+    });
+
+    // Copy button in the top-right corner of each BibTeX box.
+    document.querySelectorAll('.home .bib-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.parentNode.querySelector('pre').textContent;
+        var copied = function () {
+          var icon = btn.querySelector('i');
+          icon.className = 'bi bi-check2';
+          btn.classList.add('copied');
+          btn.setAttribute('aria-label', 'Copied');
+          btn.title = 'Copied';
+          clearTimeout(btn.resetTimer);
+          btn.resetTimer = setTimeout(function () {
+            icon.className = 'bi bi-clipboard';
+            btn.classList.remove('copied');
+            btn.setAttribute('aria-label', 'Copy BibTeX');
+            btn.title = 'Copy BibTeX';
+          }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(copied, function () {
+            if (copyFallback(text)) copied();
+          });
+        } else if (copyFallback(text)) {
+          copied();
+        }
+      });
+    });
+
     var bar = document.querySelector('.workfilter');
     if (!bar) return;
-
-    var buttons = bar.querySelectorAll('button');
-    var items = document.querySelectorAll('[data-state]');
-
+    var buttons = bar.querySelectorAll('button[data-filter]');
+    var sections = document.querySelectorAll('.home section[data-state]');
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var wanted = btn.getAttribute('data-filter');
-
         buttons.forEach(function (other) {
           other.setAttribute('aria-pressed', String(other === btn));
         });
-
-        // Headings, papers and the dormant list each carry data-state;
-        // anything that doesn't match the choice is hidden.
-        items.forEach(function (item) {
-          item.hidden = !(wanted === 'all' || item.getAttribute('data-state') === wanted);
+        // Dormant papers show only under "All work".
+        sections.forEach(function (sec) {
+          sec.hidden = !(wanted === 'all' || sec.getAttribute('data-state') === wanted);
         });
       });
     });
   }
-
+  // For browsers without the async clipboard API (or plain http).
+  function copyFallback(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
@@ -853,3 +206,4 @@ The optimal redistribution of income across locations is determined by two suffi
   }
 })();
 </script>
+```

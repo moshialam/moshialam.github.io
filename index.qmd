@@ -3,46 +3,37 @@
 # old links to it redirect here.
 aliases:
   - papers.html
-# title: "Md Moshi Ul Alam"
-# subtitle: "Assistant Professor of Economics \n \n [Clark University](https://www.clarku.edu/departments/economics/)"
-# image: 20221021-LTH-Alam16-3.jpg
+pagetitle: "Md Moshi Ul Alam"
+# The photo is only referenced from raw HTML, so list it for Quarto to copy
+resources:
+  - portrait.jpg
 toc: false
-about: 
-  template:   marquee #solana  # trestles
-  image-shape: round
-  image-width: 12em
-  # links:
-  #   - icon: filetype-pdf
-  #     text: CV
-  #     href: papers/Alam_MdMoshiUl_CV.pdf
-  #   - icon: envelope
-  #     text: Email
-  #     href: mailto:alam.m@queensu.ca
-  #   - icon: twitter
-  #     text: Twitter
-  #     href: https://twitter.com/MoshiAlam
-  #   - icon: github
-  #     text: GitHub
-  #     href: https://github.com/moshialam
-output:
-  postcards::jolla-blue
-
-
+page-layout: custom
 ---
-<!-- # Thank you for visiting my website!  -->
-<!-- {{< fa thumbs-up >}}  -->
-<!-- Note that the icons and buttons are from bootstrap -->
 
- <!-- <a href="mailto:mdalam@clarku.edu" class="btn btn-info btn-sm"> <i class="bi bi-envelope-at"></i>  **Email** </a> <a href="papers/Alam_MdMoshiUl_CV.pdf" class="btn btn-info btn-sm"> <i class="bi bi-filetype-pdf"></i>  **CV** </a> <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=SWaFdk8AAAAJ" class="btn btn-info btn-sm"> <i class="bi bi-google"></i> **Scholar** </a> <a href="https://twitter.com/MoshiAlam" class="btn btn-dark btn-sm"> <i class="bi bi-twitter-x"></i> </a> <a href="https://bsky.app/profile/moshialam.bsky.social" class="btn btn-info btn-sm"> *BlueSky* </a> -->
+```{=html}
+<div class="home">
 
-
-Hi!😊 I am a labor economist. My research fields are *Labor Economics, Public Economics* & *Applied Econometrics*. In my work, I use both design-based (*reduced form*) and model-based (*structural*) methods, and at times I *design surveys* to collect data with identifying variation. I received my PhD  in Economics, from the  <a href="https://econ.wisc.edu/" style="color: #A0522D; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">University of Wisconsin-Madison</a>.
-
- <!-- Depending on the question, I use either *reduced form methods, or structural models, or both*,--and at times I *design surveys* to collect data with identifying variation. My research interests are in answering microeconomic questions on economic inequality in Labor and Public Economics.  -->
+<section class="home-hero" id="top">
+  <img src="portrait.jpg" alt="Md Moshi Ul Alam" class="home-photo">
+  <div class="home-intro">
+    <h1 class="home-name">Md Moshi Ul Alam</h1>
+    <p class="home-role">Assistant Professor of Economics<br><a href="https://www.clarku.edu/departments/economics/">Clark University</a></p>
+    <div class="home-links">
+      <a class="pb" href="mailto:mdalam@clarku.edu"><i class="bi bi-envelope-at" aria-hidden="true"></i> Email</a>
+      <a class="pb" href="papers/Alam_MdMoshiUl_CV.pdf"><i class="bi bi-filetype-pdf" aria-hidden="true"></i> CV (PDF)</a>
+      <a class="pb" href="https://scholar.google.com/citations?user=SWaFdk8AAAAJ"><i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar</a>
+      <a class="pb" href="https://github.com/moshialam"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+      <a class="pb" href="https://bsky.app/profile/moshialam.bsky.social"><i class="bi bi-bluesky" aria-hidden="true"></i> Bluesky</a>
+      <a class="pb" href="https://twitter.com/MoshiAlam"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</a>
+    </div>
+    <p class="home-bio">I am a labor economist. My research fields are labor economics, public economics and applied econometrics. In my work I use both design-based (reduced-form) and model-based (structural) methods, and at times I design surveys to collect data with identifying variation. I received my PhD in Economics from the <a href="https://econ.wisc.edu/">University of Wisconsin–Madison</a>.</p>
+  </div>
+</section>
+```
 
 {{< include papers_complete.qmd >}}
 
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
+```{=html}
+</div>
+```

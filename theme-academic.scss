@@ -1,0 +1,431 @@
+/*-- scss:defaults --*/
+
+// Simple academic theme: one serif, one link colour, thin rules.
+// Colours below are the "Paper" palette; the CSS variables in the rules
+// section carry every palette, so a theme can be switched without a rebuild
+// of this file (see body-classes in _quarto.yml).
+
+$font-family-sans-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-family-monospace: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+$font-size-base: 1.125rem; // 18px body text
+$line-height-base: 1.6;
+$headings-font-weight: 600;
+
+$body-bg: #FFFFFF;
+$body-color: #1B1B1B;
+$link-color: #1F4E8C;
+$primary: #1F4E8C;
+$info: #1F4E8C;
+$navbar-bg: #FFFFFF;
+$navbar-fg: #1B1B1B;
+$navbar-hl: #1F4E8C;
+$footer-bg: #FFFFFF;
+
+/*-- scss:rules --*/
+
+// ---------- Colour themes ----------
+// Paper is the default. To switch, set `body-classes: theme-<name>` in
+// _quarto.yml: theme-cream, theme-oxblood, theme-forest, theme-teal, theme-slate.
+:root {
+  --bg: #FFFFFF; --ink: #1B1B1B; --muted: #5C5C5C; --body2: #333333;
+  --rule: #E2E2E2; --faint: #C8C8C8; --uline: #CFCFCF; --soft: #F5F5F3; --accent: #1F4E8C;
+  --accentDark: #163A69; --onAccent: #FFFFFF; --card: #FFFFFF; --tint: #EAF0F8; --tintInk: #1F3F6E;
+  --shadow: rgba(0,0,0,0.08); --shadow2: rgba(0,0,0,0.12);
+}
+body.theme-cream {
+  --bg: #FFFDF8; --ink: #3A3A3A; --muted: #6B6259; --body2: #4A4540;
+  --rule: #E8E1D6; --faint: #CDBFAE; --uline: #D9CBB8; --soft: #F5EFE6; --accent: #A0522D;
+  --accentDark: #8B4513; --onAccent: #FFFFFF; --card: #FFFDF8; --tint: #FFF3E0; --tintInk: #6B4423;
+  --shadow: rgba(0,0,0,0.08); --shadow2: rgba(0,0,0,0.12);
+}
+body.theme-oxblood {
+  --bg: #FFFFFF; --ink: #1B1B1B; --muted: #5C5C5C; --body2: #333333;
+  --rule: #E6DEDC; --faint: #D2C4C1; --uline: #D8C9C6; --soft: #F7F3F2; --accent: #7A2A1E;
+  --accentDark: #5E1F16; --onAccent: #FFFFFF; --card: #FFFFFF; --tint: #F6E9E7; --tintInk: #5E1F16;
+  --shadow: rgba(0,0,0,0.08); --shadow2: rgba(0,0,0,0.12);
+}
+body.theme-forest {
+  --bg: #FAFAF7; --ink: #1C211F; --muted: #57605B; --body2: #303733;
+  --rule: #E0E4DF; --faint: #C3CBC6; --uline: #C9D1CC; --soft: #EEF1EC; --accent: #2E5B4E;
+  --accentDark: #214237; --onAccent: #FFFFFF; --card: #FFFFFF; --tint: #E6EFEA; --tintInk: #23463C;
+  --shadow: rgba(0,0,0,0.08); --shadow2: rgba(0,0,0,0.12);
+}
+body.theme-teal {
+  --bg: #FFFFFF; --ink: #16201F; --muted: #55615F; --body2: #2F3938;
+  --rule: #DDE6E5; --faint: #C2D0CE; --uline: #C6D5D3; --soft: #F0F5F4; --accent: #0E6B6B;
+  --accentDark: #0A5252; --onAccent: #FFFFFF; --card: #FFFFFF; --tint: #E2F1F0; --tintInk: #0B5252;
+  --shadow: rgba(0,0,0,0.08); --shadow2: rgba(0,0,0,0.12);
+}
+body.theme-slate {
+  --bg: #15171C; --ink: #E6E4DF; --muted: #A2A6AE; --body2: #CFCCC6;
+  --rule: #2B2F37; --faint: #4A505C; --uline: #4A505C; --soft: #1E2128; --accent: #8DB4F2;
+  --accentDark: #B3CDF7; --onAccent: #15171C; --card: #1C1F26; --tint: #22304A; --tintInk: #C9DBFA;
+  --shadow: rgba(0,0,0,0.45); --shadow2: rgba(0,0,0,0.6);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); }
+.text-info { color: var(--muted) !important; }
+.btn-outline-info { color: var(--accent); border-color: var(--accent); }
+.btn-outline-info:hover { color: var(--bg); background-color: var(--accent); border-color: var(--accent); }
+
+// ---------- Site header ----------
+.navbar {
+  background-color: var(--bg) !important;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: none !important;
+}
+.navbar .navbar-container {
+  max-width: 976px; // 920px column + side padding, matching the home page
+  margin: 0 auto;
+}
+.navbar .navbar-brand,
+.navbar .navbar-title {
+  color: var(--ink) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+.navbar .nav-link {
+  color: var(--ink) !important;
+  font-size: 16px;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--accent) !important;
+}
+.navbar-toggler { border-color: var(--rule) !important; }
+.navbar .aa-DetachedSearchButtonIcon,
+.navbar .aa-DetachedSearchButtonIcon svg {
+  color: var(--ink) !important; // search icon follows the theme (visible in dark mode)
+}
+
+// ---------- Home page ----------
+.home {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 28px) 96px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.home a.t {
+  font-weight: inherit; // linked paper titles stay as bold as unlinked ones
+  color: var(--accent); // linked titles take the link colour; unlinked ones stay ink
+}
+.home a.t:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+.home-hero {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px 44px;
+  margin-top: clamp(36px, 7vw, 56px);
+}
+.home-photo {
+  display: block;
+  flex: none;
+  width: 168px;
+  height: 210px;
+  object-fit: cover;
+  object-position: 48% 50%;
+  border-radius: 2px;
+  margin-right: auto;
+}
+.home-intro { flex: 1 1 420px; min-width: 0; }
+.home-name {
+  margin: 0;
+  font-size: clamp(34px, 9vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.home-role {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.home-bio { margin: 14px 0 0; }
+
+// ---------- Links, papers and badges ----------
+// Default look is minimal: plain text links, no cards, status as grey text.
+// For the current site's filled buttons, paper cards and badges, add
+// `look-cards` to body-classes in _quarto.yml (see the rules further down).
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.home .pb { display: inline-block; padding: 10px 0; }
+.home .pb i,
+.home .ob i,
+.home .db i { display: none; }
+
+.pcard { margin-bottom: 12px; }
+.pcard.dm { margin-top: 4px; }
+
+.paper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: -6px 0 -6px;
+  font-size: 15px;
+}
+.home .ob,
+.home .pill,
+.home .db {
+  font: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+.home .ob:hover,
+.home .pill:hover,
+.home .db:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home .db { font-size: 15px; }
+
+.home .bs,
+.home .bj { color: var(--muted); }
+.home .bs { font-style: italic; }
+.home .bs::before,
+.home .bj::before { content: "· "; font-style: normal; }
+
+// Filter buttons (text style)
+.home .tb {
+  font: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+.home .tb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home .tb[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+  text-decoration: none;
+}
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+// ---------- Optional look: buttons, cards and badges (current site) ----------
+body.look-cards {
+  .home-photo { border-radius: 8px; box-shadow: 0 2px 8px var(--shadow); }
+  .home-links { gap: 8px; margin-top: 16px; font-size: 14px; }
+  .home-bio { margin-top: 18px; }
+
+  // Filled profile buttons: Email, CV, Scholar, ...
+  .home .pb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--onAccent);
+    font-weight: 500;
+    line-height: 1.2;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .home .pb:hover {
+    background: var(--accentDark);
+    color: var(--onAccent);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  .home .pb i,
+  .home .ob i,
+  .home .db i { display: inline; }
+
+  // Paper cards
+  .pcard {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 4px var(--shadow);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .pcard:hover { box-shadow: 0 4px 10px var(--shadow2); transform: translateX(3px); }
+  .pcard.ip { background: var(--soft); border-left-color: var(--faint); }
+  .pcard.ip .paper-title { font-style: italic; color: var(--muted); }
+  .pcard.dm { opacity: 0.75; border-left-color: var(--muted); margin-top: 12px; }
+
+  // Outlined buttons (Abstract, Cite) and pill links (SSRN, appendix, ...)
+  .paper-actions { gap: 8px; margin: 10px 0 0; font-size: 13px; }
+  .home .ob,
+  .home .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    line-height: 1.3;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .home .pill { border-radius: 20px; }
+  .home .ob:hover,
+  .home .pill:hover,
+  .home .ob[aria-expanded="true"] {
+    background: var(--accentDark);
+    border-color: var(--accentDark);
+    color: var(--onAccent);
+    text-decoration: none;
+  }
+
+  // Status and job-market badges
+  .home .bs,
+  .home .bj {
+    display: inline-block;
+    vertical-align: 1px;
+    background: var(--tint);
+    color: var(--tintInk);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .home .bs::before,
+  .home .bj::before { content: none; }
+  .home .bs { padding: 2px 10px; border-radius: 20px; font-size: 0.82em; }
+  .home .bj { padding: 1px 8px; border-radius: 4px; border: 1px solid var(--accent); font-size: 0.76em; }
+  .home .bj.ch { font-weight: 600; }
+
+  // Dormant papers bar
+  .home .db {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: var(--soft);
+    border-left: 4px solid var(--muted);
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .home .db:hover { background: var(--rule); text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.look-cards .home .pb,
+  body.look-cards .pcard,
+  body.look-cards .home .ob,
+  body.look-cards .home .pill { transition: none; }
+  body.look-cards .home .pb:hover,
+  body.look-cards .pcard:hover { transform: none; }
+}
+
+// "Show: All work | Published | ..."
+.workfilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin-top: 52px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.workfilter .bar { color: var(--faint); }
+
+.home-section-label {
+  margin: 36px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-section-label.tight { margin-bottom: 8px; }
+
+.paper-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.paper-meta {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.paper-meta .venue { color: var(--ink); }
+.paper-meta .coauthors { color: var(--ink); } // names in black; "with" and status stay grey
+.paper-abstract {
+  margin: 12px 0 2px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body2);
+}
+.paper-bibtex {
+  position: relative; // anchors the copy button
+  margin: 12px 0 2px;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.paper-bibtex pre {
+  margin: 0;
+  padding: 14px 46px 14px 16px; // room on the right for the copy button
+  background: transparent;
+  color: var(--ink);
+  font-family: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  border: 0;
+  border-radius: 6px;
+}
+.paper-bibtex .bib-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.paper-bibtex .bib-copy:hover {
+  color: var(--accent);
+  background: var(--bg);
+  border-color: var(--rule);
+}
+.paper-bibtex .bib-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.paper-bibtex .bib-copy.copied { color: var(--accent); }
