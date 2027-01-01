@@ -158,6 +158,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); }
   color: var(--muted);
 }
 .home-bio { grid-area: bio; margin: 14px 0 0; }
+.home-bio p { margin: 0; }
+.home-bio p + p { margin-top: 12px; } // space between the two intro paragraphs
 
 // Phones: small photo with name and position beside it; links and intro below.
 @media (max-width: 640px) {
