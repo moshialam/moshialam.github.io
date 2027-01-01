@@ -195,6 +195,32 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); }
 .home .ob i,
 .home .db i { display: none; }
 
+// Scholar, GitHub, Bluesky and X show as icons only; their names stay in the
+// page (visually hidden) for screen readers, and as a tooltip via title.
+.home .pb.pb-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: 8px 2px;
+  font-size: 20px;
+  line-height: 1;
+}
+.home .pb.pb-icon i { display: inline-block; }
+.home .pb-icon + .pb-icon { margin-left: -8px; } // icons sit a little closer together
+.home .pb.pb-icon:hover { color: var(--accentDark); text-decoration: none; }
+.home .pb-icon .pb-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .pcard { margin-bottom: 12px; }
 .pcard.dm { margin-top: 4px; }
 
@@ -262,6 +288,8 @@ body.look-cards {
   .home-bio { margin-top: 18px; }
 
   // Filled profile buttons: Email, CV, Scholar, ...
+  .home .pb.pb-icon { font-size: 16px; }
+  .home .pb-icon + .pb-icon { margin-left: 0; }
   .home .pb {
     display: inline-flex;
     align-items: center;
@@ -370,11 +398,19 @@ body.look-cards {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 10px;
-  margin-top: 52px;
+  margin: 22px 0 0;
   font-size: 16px;
   color: var(--muted);
 }
 .workfilter .bar { color: var(--faint); }
+.home .workfilter .tb { padding: 6px 0; }
+// The first section shown under the filter row sits close to it (whichever
+// filter is on: hidden sections before it are skipped).
+.workfilter + section .home-section-label,
+.workfilter + section[hidden] + section .home-section-label,
+.workfilter + section[hidden] + section[hidden] + section .home-section-label {
+  margin-top: 14px;
+}
 
 .home-section-label {
   margin: 36px 0 18px;
