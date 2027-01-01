@@ -23,12 +23,12 @@ page-layout: custom
   <div class="home-links">
     <a class="pb" href="mailto:mdalam@clarku.edu"><i class="bi bi-envelope-at" aria-hidden="true"></i> Email</a>
     <a class="pb" href="papers/Alam_MdMoshiUl_CV.pdf"><i class="bi bi-filetype-pdf" aria-hidden="true"></i> CV (PDF)</a>
-    <a class="pb pb-icon" href="https://scholar.google.com/citations?user=SWaFdk8AAAAJ" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i><span class="pb-text">Google Scholar</span></a>
+    <a class="pb pb-icon" href="https://scholar.google.com/citations?user=SWaFdk8AAAAJ" title="Google Scholar"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span class="pb-text">Google Scholar</span></a>
     <a class="pb pb-icon" href="https://github.com/moshialam" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i><span class="pb-text">GitHub</span></a>
     <a class="pb pb-icon" href="https://bsky.app/profile/moshialam.bsky.social" title="Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i><span class="pb-text">Bluesky</span></a>
     <a class="pb pb-icon" href="https://twitter.com/MoshiAlam" title="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i><span class="pb-text">X (Twitter)</span></a>
   </div>
-  <p class="home-bio">I am a labor economist. I study policies that target economic inequality, and how the responses of workers, households and firms shape what those policies achieve. My research fields are labor economics, public economics and applied econometrics. In my work I use both design-based (reduced-form) and model-based (structural) methods, and at times I design surveys to collect data with identifying variation. I received my PhD in Economics from the <a href="https://econ.wisc.edu/">University of Wisconsin–Madison</a>.</p>
+  <p class="home-bio">I am a labor economist. I study the design and impacts of policies that target economic inequality, and how the responses of workers, households and firms shape what those policies achieve. My research fields are labor economics, public economics and applied econometrics. In my work I use both design-based (reduced-form) and model-based (structural) methods, and at times I design surveys to collect data with identifying variation. I received my PhD in Economics from the <a href="https://econ.wisc.edu/">University of Wisconsin–Madison</a>.</p>
 </section>
 ```
 
